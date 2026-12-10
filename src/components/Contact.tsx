@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Building2, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, UserCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
@@ -13,139 +13,149 @@ export function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback: ignore if clipboard API is unavailable
+      // Ignore clipboard failures in restricted environments
     }
   };
 
   return (
-    <footer id="contact" className="pt-20 pb-12 sm:pt-24">
+    <footer id="contact" className="bg-[#F7F7F5] pt-20 pb-12 sm:pt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#1E293B] bg-[#0F1626] p-8 sm:p-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#38BDF8]/10 blur-3xl"
-          />
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left editorial CTA */}
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs tracking-widest text-[#2563EB] uppercase">
+              {content.contact.eyebrow}
+            </p>
 
-          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
-            {/* Left CTA copy */}
-            <div className="lg:col-span-7">
-              <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs tracking-widest text-[#38BDF8] uppercase">
-                <span>{content.contact.sectionIndex}</span>
-                <span className="text-[#334155]">//</span>
-                <span>{content.contact.eyebrow}</span>
-              </div>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#111215] sm:text-5xl sm:leading-[1.1]">
+              {content.contact.headline}
+            </h2>
 
-              <h2 className="text-2xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
-                {content.contact.headline}
-              </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#525866] sm:text-lg">
+              {content.contact.subtext}
+            </p>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#94A3B8]">
-                {content.contact.subtext}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${content.contact.email}`}
+                className="inline-flex items-center gap-2 rounded-full bg-[#111215] px-6 py-3.5 text-sm font-medium text-[#F7F7F5] transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                <Mail className="h-4 w-4" />
+                <span>{content.contact.primaryEmailCta}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D4CE] bg-[#FFFFFF] px-5 py-3.5 font-mono text-xs font-medium text-[#111215] transition-colors hover:border-[#111215]"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#2563EB]" />
+                    <span className="text-[#2563EB]">
+                      {content.contact.copiedEmailLabel}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5 text-[#787F8E]" />
+                    <span>{content.contact.copyEmailLabel}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Right direct channels & personal OSVČ billing details */}
+          <div className="space-y-4 lg:col-span-5">
+            <div className="rounded-2xl border border-[#E4E4DE] bg-[#FFFFFF] p-6">
+              <p className="font-mono text-[11px] tracking-widest text-[#787F8E] uppercase">
+                {content.contact.directChannelsTitle}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-4 divide-y divide-[#E4E4DE] border-y border-[#E4E4DE]">
                 <a
                   href={`mailto:${content.contact.email}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#38BDF8] px-5 py-3 text-sm font-semibold text-[#0B0F19] transition-colors hover:bg-[#7DD3FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+                  className="flex items-center justify-between py-3 text-sm text-[#111215] transition-colors hover:text-[#2563EB]"
                 >
-                  <Mail className="h-4 w-4" />
-                  <span>{content.contact.primaryEmailCta}</span>
+                  <span className="flex items-center gap-2.5">
+                    <Mail className="h-4 w-4 text-[#2563EB]" />
+                    <span className="font-mono text-xs">{content.contact.email}</span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#787F8E]" />
                 </a>
 
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#1E293B] bg-[#0B0F19] px-4 py-3 font-mono text-xs font-medium text-[#F8FAFC] transition-colors hover:border-[#38BDF8]/40"
+                <a
+                  href={content.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-3 text-sm text-[#111215] transition-colors hover:text-[#2563EB]"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#38BDF8]" />
-                      <span className="text-[#38BDF8]">
-                        {content.contact.copiedEmailLabel}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5 text-[#94A3B8]" />
-                      <span>{content.contact.copyEmailLabel}</span>
-                    </>
-                  )}
-                </button>
+                  <span className="flex items-center gap-2.5">
+                    <LinkedInIcon className="h-4 w-4 text-[#2563EB]" />
+                    <span className="font-mono text-xs">
+                      {content.contact.linkedinDisplay}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#787F8E]" />
+                </a>
+
+                <a
+                  href={content.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-3 text-sm text-[#111215] transition-colors hover:text-[#2563EB]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <GitHubIcon className="h-4 w-4 text-[#2563EB]" />
+                    <span className="font-mono text-xs">
+                      {content.contact.githubDisplay}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#787F8E]" />
+                </a>
               </div>
             </div>
 
-            {/* Right channels & B2B info */}
-            <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-2xl border border-[#1E293B] bg-[#0B0F19]/80 p-5">
-                <p className="font-mono text-[11px] tracking-wider text-[#64748B] uppercase">
-                  {content.contact.directChannelsTitle}
-                </p>
-
-                <div className="mt-3 space-y-2.5">
-                  <a
-                    href={`mailto:${content.contact.email}`}
-                    className="flex items-center justify-between rounded-xl border border-[#1E293B] bg-[#0F1626] px-3.5 py-2.5 text-sm text-[#F8FAFC] transition-colors hover:border-[#38BDF8]/40"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <Mail className="h-4 w-4 text-[#38BDF8]" />
-                      <span className="font-mono text-xs">{content.contact.email}</span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#64748B]" />
-                  </a>
-
-                  <a
-                    href={content.contact.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-[#1E293B] bg-[#0F1626] px-3.5 py-2.5 text-sm text-[#F8FAFC] transition-colors hover:border-[#38BDF8]/40"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <LinkedInIcon className="h-4 w-4 text-[#38BDF8]" />
-                      <span className="font-mono text-xs">
-                        {content.contact.linkedinDisplay}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#64748B]" />
-                  </a>
-
-                  <a
-                    href={content.contact.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-[#1E293B] bg-[#0F1626] px-3.5 py-2.5 text-sm text-[#F8FAFC] transition-colors hover:border-[#38BDF8]/40"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <GitHubIcon className="h-4 w-4 text-[#38BDF8]" />
-                      <span className="font-mono text-xs">
-                        {content.contact.githubDisplay}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#64748B]" />
-                  </a>
-                </div>
+            <div className="rounded-2xl border border-[#E4E4DE] bg-[#FFFFFF] p-6">
+              <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest text-[#787F8E] uppercase">
+                <UserCheck className="h-3.5 w-3.5 text-[#2563EB]" />
+                <span>{content.contact.billingCardTitle}</span>
               </div>
 
-              <div className="rounded-2xl border border-[#1E293B] bg-[#0B0F19]/80 p-5">
-                <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-[#64748B] uppercase">
-                  <Building2 className="h-3.5 w-3.5 text-[#38BDF8]" />
-                  <span>{content.contact.companyCardTitle}</span>
+              <p className="mt-3 font-display text-lg font-semibold text-[#111215]">
+                {content.contact.billingName}
+              </p>
+              <p className="mt-0.5 text-xs text-[#525866]">
+                {content.contact.billingLegalForm}
+              </p>
+
+              <dl className="mt-4 divide-y divide-[#E4E4DE] border-t border-[#E4E4DE] text-xs">
+                <div className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt className="text-[#787F8E]">{content.contact.billingIcoLabel}</dt>
+                  <dd className="font-mono font-medium text-[#111215]">
+                    {content.contact.billingIcoValue}
+                  </dd>
                 </div>
-                <p className="mt-2.5 text-sm font-semibold text-[#F8FAFC]">
-                  {content.contact.companyName}
-                </p>
-                <p className="mt-1 font-mono text-xs text-[#94A3B8]">
-                  {content.contact.companyIcoLabel}: {content.contact.companyIcoValue}
-                </p>
-                <p className="mt-1 text-xs text-[#64748B]">
-                  {content.contact.companyLocation}
-                </p>
-              </div>
+                <div className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt className="text-[#787F8E]">{content.contact.billingAddressLabel}</dt>
+                  <dd className="text-right font-mono text-[#111215]">
+                    {content.contact.billingAddressValue}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt className="text-[#787F8E]">{content.contact.billingBaseLabel}</dt>
+                  <dd className="text-right text-[#525866]">
+                    {content.contact.billingBaseValue}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#1E293B]/80 pt-8 text-xs text-[#64748B] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[#E4E4DE] pt-8 text-xs text-[#787F8E] sm:flex-row">
           <p>{content.contact.footerCopyright}</p>
           <p className="font-mono text-[11px]">{content.contact.footerTagline}</p>
         </div>

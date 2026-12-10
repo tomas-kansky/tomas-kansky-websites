@@ -2,8 +2,6 @@ export type Language = 'cs' | 'en';
 
 export type ProjectCategoryKey = 'all' | 'enterprise' | 'ai' | 'web';
 
-export type PillarIconKey = 'enterprise' | 'ai' | 'business';
-
 export type TechDomainKey = 'salesforce' | 'ai' | 'backend' | 'devops';
 
 export interface NavLinkItem {
@@ -11,13 +9,13 @@ export interface NavLinkItem {
   label: string;
 }
 
-export interface SnapshotMetric {
+export interface FactLedgerItem {
   label: string;
   value: string;
 }
 
 export interface AboutPillar {
-  icon: PillarIconKey;
+  number: string;
   title: string;
   description: string;
   tags: string[];
@@ -25,6 +23,7 @@ export interface AboutPillar {
 
 export interface ProjectItem {
   id: string;
+  index: string;
   category: Exclude<ProjectCategoryKey, 'all'>;
   categoryLabel: string;
   title: string;
@@ -79,32 +78,29 @@ export interface PortfolioContent {
   };
   nav: {
     brand: string;
-    brandRole: string;
+    brandMeta: string;
     links: NavLinkItem[];
     cta: string;
   };
   hero: {
+    eyebrow: string;
     badge: string;
     headline: string;
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
+    canvasHint: string;
     quickLinksLabel: string;
-    snapshotHeader: string;
-    snapshotSubtitle: string;
-    snapshotMetrics: SnapshotMetric[];
-    snapshotFocusTitle: string;
-    snapshotFocusItems: string[];
   };
   about: {
-    sectionIndex: string;
     eyebrow: string;
     title: string;
     paragraphs: string[];
+    factsTitle: string;
+    facts: FactLedgerItem[];
     pillars: AboutPillar[];
   };
   projects: {
-    sectionIndex: string;
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -122,14 +118,12 @@ export interface PortfolioContent {
     items: ProjectItem[];
   };
   techStack: {
-    sectionIndex: string;
     eyebrow: string;
     title: string;
     subtitle: string;
     domains: TechDomain[];
   };
   timeline: {
-    sectionIndex: string;
     eyebrow: string;
     title: string;
     subtitle: string;
@@ -142,7 +136,6 @@ export interface PortfolioContent {
     education: EducationItem[];
   };
   contact: {
-    sectionIndex: string;
     eyebrow: string;
     headline: string;
     subtext: string;
@@ -150,11 +143,15 @@ export interface PortfolioContent {
     copyEmailLabel: string;
     copiedEmailLabel: string;
     directChannelsTitle: string;
-    companyCardTitle: string;
-    companyName: string;
-    companyIcoLabel: string;
-    companyIcoValue: string;
-    companyLocation: string;
+    billingCardTitle: string;
+    billingName: string;
+    billingLegalForm: string;
+    billingIcoLabel: string;
+    billingIcoValue: string;
+    billingAddressLabel: string;
+    billingAddressValue: string;
+    billingBaseLabel: string;
+    billingBaseValue: string;
     email: string;
     githubDisplay: string;
     githubUrl: string;

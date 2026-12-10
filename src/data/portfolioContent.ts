@@ -5,7 +5,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     meta: {
       title: 'Tomáš Kanský | Senior Salesforce Developer & AI Systems Architect',
       description:
-        'Tomáš Kanský – Senior Salesforce Developer, AI Systems Architect a IT podnikatel. Propojuji robustní enterprise systémy s autonomní AI a praktickou automatizací.',
+        'Tomáš Kanský – Senior Salesforce Developer, AI Systems Architect a nezávislý IT kontraktor (OSVČ, IČO 22202749). Propojuji robustní enterprise systémy s autonomní AI a praktickou automatizací.',
     },
     a11y: {
       skipToContent: 'Přejít na hlavní obsah',
@@ -16,7 +16,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     },
     nav: {
       brand: 'Tomáš Kanský',
-      brandRole: 'Salesforce & AI Architect',
+      brandMeta: 'OSVČ · IČO 22202749',
       links: [
         { id: 'about', label: 'O mně' },
         { id: 'projects', label: 'Projekty' },
@@ -26,6 +26,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       cta: 'Kontaktovat',
     },
     hero: {
+      eyebrow: 'Tomáš Kanský · IČO 22202749 · OSVČ',
       badge: 'Senior Salesforce Developer & AI Systems Architect',
       headline:
         'Propojuji robustní enterprise systémy s autonomní AI a praktickou automatizací.',
@@ -33,57 +34,49 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Jsem Tomáš Kanský. Navrhuji a vyvíjím škálovatelná řešení na platformě Salesforce, stavím multi-agentní AI workflow a měním složité firemní procesy v čistý, udržitelný kód.',
       primaryCta: 'Spojme se',
       secondaryCta: 'Vybrané projekty',
-      quickLinksLabel: 'Přímé odkazy',
-      snapshotHeader: 'Architektonický profil',
-      snapshotSubtitle: 'Enterprise CRM · Agentic AI · B2B Delivery',
-      snapshotMetrics: [
-        { label: 'Enterprise Salesforce praxe', value: '5+ let' },
-        { label: 'Aktuální doména', value: 'Bankovní CRM & AI' },
-        { label: 'Certifikace', value: 'Agentforce Specialist' },
-        { label: 'Spolupráce', value: 'B2B / Advanthon s.r.o.' },
-      ],
-      snapshotFocusTitle: 'Hlavní oblasti zaměření',
-      snapshotFocusItems: [
-        'Salesforce Service & Sales Cloud, Apex, LWC, CPQ',
-        'Multi-agentní AI workflow, MCP integrace & LLM pipeline',
-        'Event-driven integrace (Kafka, REST) & CI/CD automatizace',
-      ],
+      canvasHint: 'Pohybuj myší · Klikni pro kinetickou vlnu',
+      quickLinksLabel: 'Přímé kanály',
     },
     about: {
-      sectionIndex: '01',
-      eyebrow: 'O mně',
+      eyebrow: '01 — O mně',
       title: 'Inženýrský přístup s byznysovým přesahem',
       paragraphs: [
         'Mám za sebou více než 5 let vývoje v ekosystému Salesforce a enterprise integrací – od nadnárodních technologických korporací až po klíčové bankovní systémy. Nezaměřuji se jen na samotný kód, ale na to, jak technologie reálně šetří čas, eliminují manuální chyby a přinášejí měřitelnou hodnotu.',
         'Kromě enterprise architektury se intenzivně věnuji návrhu AI agentů, lokálním i cloudovým LLM pipeline a automatizaci firemních procesů. Díky kombinaci softwarového vývoje a ekonomicko-manažerského vzdělání dokážu mluvit jak řečí byznysu, tak hluboké systémové architektury.',
       ],
+      factsTitle: 'Základní profil',
+      facts: [
+        { label: 'Praxe', value: '5+ let (Salesforce & Enterprise)' },
+        { label: 'Certifikace', value: 'Salesforce Certified Agentforce Specialist' },
+        { label: 'Právní forma', value: 'OSVČ · IČO 22202749' },
+        { label: 'Působiště', value: 'Oslavany / Brno · Remote & Praha' },
+      ],
       pillars: [
         {
-          icon: 'enterprise',
+          number: '01',
           title: 'Enterprise Salesforce & CRM',
           description:
             'Architektura, Apex, LWC, CPQ, Omni-Channel a kritické integrace v bankovním a tech sektoru.',
           tags: ['Apex & LWC', 'Service & Sales Cloud', 'CPQ & Omni-Channel'],
         },
         {
-          icon: 'ai',
+          number: '02',
           title: 'Agentic AI & Automatizace',
           description:
             'Návrh autonomních AI workflow, MCP integrací a nástrojů, které nahrazují repetitivní operativu.',
           tags: ['Agentforce & LLM', 'MCP Servers', 'Process Automation'],
         },
         {
-          icon: 'business',
+          number: '03',
           title: 'Byznys & Produkt',
           description:
             'Zkušenosti s vedením vlastní firmy, e-commerce a vývojem klientských webů od návrhu po produkční nasazení.',
-          tags: ['Advanthon s.r.o.', 'E-commerce', 'End-to-End Delivery'],
+          tags: ['Produktové řízení', 'E-commerce', 'End-to-End Delivery'],
         },
       ],
     },
     projects: {
-      sectionIndex: '02',
-      eyebrow: 'Vybrané projekty',
+      eyebrow: '02 — Vybrané projekty',
       title: 'Projekty z enterprise praxe i vlastní laboratoře',
       subtitle:
         'Výběr systémů a produktů, které pokrývají bankovní CRM integrace, agentní AI infrastrukturu, daňovou automatizaci i vlastní e-commerce.',
@@ -106,6 +99,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       items: [
         {
           id: 'enterprise-telephony-crm',
+          index: '01',
           category: 'enterprise',
           categoryLabel: 'Enterprise & Salesforce',
           title: 'Enterprise Telephony & CRM Integration (Bankovní sektor)',
@@ -136,6 +130,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'agentic-design-framework',
+          index: '02',
           category: 'ai',
           categoryLabel: 'AI & Automatizace',
           title: 'Agentic Design Framework',
@@ -168,6 +163,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'dph-pipeline',
+          index: '03',
           category: 'ai',
           categoryLabel: 'AI & Automatizace',
           title: 'Automatizace účetních a daňových reportů (DPH Pipeline)',
@@ -196,6 +192,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'angrygains-ecommerce',
+          index: '04',
           category: 'web',
           categoryLabel: 'Web & E-commerce',
           title: 'AngryGains – E-commerce & Vlastní značka sportovní výživy',
@@ -224,6 +221,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'desktop-ai-education-apps',
+          index: '05',
           category: 'ai',
           categoryLabel: 'AI & Automatizace',
           title: 'Interaktivní Desktopové AI & Vzdělávací Aplikace',
@@ -254,6 +252,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'zdrave-packy-web',
+          index: '06',
           category: 'web',
           categoryLabel: 'Web & E-commerce',
           title: 'Zdravé Packy – Klientský web & SEO optimalizace',
@@ -283,9 +282,8 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ],
     },
     techStack: {
-      sectionIndex: '03',
-      eyebrow: 'Technologie a domény',
-      title: 'Technologický stack bez zbytečných marketingových kudrlinek',
+      eyebrow: '03 — Technologie a domény',
+      title: 'Technologický stack bez zbytečných kudrlinek',
       subtitle:
         'Nástroje a platformy, se kterými denně navrhuji produkční enterprise systémy, AI agenty a moderní webové i cloudové aplikace.',
       domains: [
@@ -350,11 +348,10 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ],
     },
     timeline: {
-      sectionIndex: '04',
-      eyebrow: 'Zkušenosti a vzdělání',
+      eyebrow: '04 — Zkušenosti a vzdělání',
       title: 'Profesní dráha a akademické zázemí',
       subtitle:
-        'Propojení hluboké praxe z enterprise korporací a bankovního sektoru s vlastním podnikáním a duálním vzděláním.',
+        'Propojení hluboké praxe z enterprise korporací a bankovního sektoru s nezávislým kontraktorstvím, podnikáním a duálním vzděláním.',
       experienceHeading: 'Kariérní milníky',
       educationHeading: 'Vzdělání & Certifikace',
       currentBadge: 'Současnost',
@@ -364,7 +361,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         {
           period: '2026 – současnost',
           role: 'Senior Salesforce Developer',
-          organization: 'Kontraktor – Česká spořitelna via Team8',
+          organization: 'Kontraktor (OSVČ) – Česká spořitelna via Team8',
           description:
             'Vývoj a architektura bankovního CRM, integrace telefonie, AI agentní workflow a CI/CD automatizace.',
           isCurrent: true,
@@ -378,11 +375,11 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           role: 'Jednatel & Spoluzakladatel',
           organization: 'Advanthon s.r.o.',
           description:
-            'Řízení společnosti, provoz e-shopu AngryGains.cz a dodávka webových a automatizačních řešení na míru.',
+            'Spoluzaložení společnosti, provoz vlastní značky sportovní výživy AngryGains.cz a realizace vybraných projektů.',
           isCurrent: true,
           highlights: [
-            'Kompletní řízení B2B/D2C projektů od návrhu po provoz a ekonomiku',
-            'Vývoj automatizací (AI pipeline, webové prezentace, interní nástroje)',
+            'Kompletní řízení e-commerce značky AngryGains od receptury po automatizaci objednávek',
+            'Strategický rozvoj projektů a byznysový přesah do produktového vývoje',
           ],
         },
         {
@@ -416,26 +413,30 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ],
     },
     contact: {
-      sectionIndex: '05',
-      eyebrow: 'Kontakt',
+      eyebrow: '05 — Kontakt',
       headline: 'Máte zajímavý projekt nebo hledáte posilu do týmu?',
       subtext:
-        'Rád proberu možnosti spolupráce v oblasti Salesforce architektury, AI automatizace nebo vývoje na míru.',
+        'Rád proberu možnosti B2B spolupráce v oblasti Salesforce architektury, AI automatizace nebo vývoje na míru.',
       primaryEmailCta: 'Napsat e-mail',
       copyEmailLabel: 'Kopírovat e-mail',
       copiedEmailLabel: 'E-mail zkopírován',
       directChannelsTitle: 'Přímé kanály',
-      companyCardTitle: 'Fakturační & B2B údaje',
-      companyName: 'Advanthon s.r.o.',
-      companyIcoLabel: 'IČO',
-      companyIcoValue: '19429037',
-      companyLocation: 'Česká republika · Remote & Praha',
+      billingCardTitle: 'Fakturační údaje (OSVČ)',
+      billingName: 'Tomáš Kanský',
+      billingLegalForm: 'Fyzická osoba podnikající dle živnostenského zákona',
+      billingIcoLabel: 'IČO',
+      billingIcoValue: '22202749',
+      billingAddressLabel: 'Sídlo',
+      billingAddressValue: 'U Mlýnka 1072/6a, 664 91 Oslavany',
+      billingBaseLabel: 'Režim spolupráce',
+      billingBaseValue: 'B2B kontraktor · Remote / ČR / EU',
       email: 'info@tomas-kansky.cz',
       githubDisplay: 'github.com/tomas-kansky',
       githubUrl: 'https://github.com/tomas-kansky',
       linkedinDisplay: 'linkedin.com/in/tomas-kansky',
       linkedinUrl: 'https://www.linkedin.com/in/tomas-kansky/',
-      footerCopyright: '© 2026 Tomáš Kanský | Advanthon s.r.o. (IČO: 19429037)',
+      footerCopyright:
+        '© 2026 Tomáš Kanský · IČO: 22202749 · Fyzická osoba zapsaná v živnostenském rejstříku',
       footerTagline: 'Enterprise Salesforce & Agentic AI Architecture',
     },
   },
@@ -443,7 +444,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     meta: {
       title: 'Tomáš Kanský | Senior Salesforce Developer & AI Systems Architect',
       description:
-        'Tomáš Kanský – Senior Salesforce Developer, AI Systems Architect, and IT Entrepreneur based in the Czech Republic. Bridging enterprise CRM with autonomous AI and pragmatic automation.',
+        'Tomáš Kanský – Senior Salesforce Developer, AI Systems Architect, and Independent IT Contractor (ID 22202749, Czech Republic). Bridging enterprise CRM with autonomous AI and pragmatic automation.',
     },
     a11y: {
       skipToContent: 'Skip to main content',
@@ -454,7 +455,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
     },
     nav: {
       brand: 'Tomáš Kanský',
-      brandRole: 'Salesforce & AI Architect',
+      brandMeta: 'Independent Contractor · ID 22202749',
       links: [
         { id: 'about', label: 'About' },
         { id: 'projects', label: 'Projects' },
@@ -464,6 +465,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       cta: 'Get in Touch',
     },
     hero: {
+      eyebrow: 'Tomáš Kanský · Business ID 22202749 · Independent Contractor',
       badge: 'Senior Salesforce Developer & AI Systems Architect',
       headline:
         'Bridging robust enterprise systems with autonomous AI and pragmatic automation.',
@@ -471,57 +473,49 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         "I'm Tomáš Kanský. I architect and engineer scalable solutions on the Salesforce platform, build multi-agent AI workflows, and turn complex business processes into clean, maintainable code.",
       primaryCta: "Let's Connect",
       secondaryCta: 'Selected Projects',
-      quickLinksLabel: 'Direct links',
-      snapshotHeader: 'Architecture Snapshot',
-      snapshotSubtitle: 'Enterprise CRM · Agentic AI · B2B Delivery',
-      snapshotMetrics: [
-        { label: 'Enterprise Salesforce', value: '5+ Years' },
-        { label: 'Current Domain', value: 'Banking CRM & AI' },
-        { label: 'Certification', value: 'Agentforce Specialist' },
-        { label: 'Engagement', value: 'B2B / Advanthon s.r.o.' },
-      ],
-      snapshotFocusTitle: 'Core Engineering Focus',
-      snapshotFocusItems: [
-        'Salesforce Service & Sales Cloud, Apex, LWC, CPQ',
-        'Multi-agent AI workflows, MCP integrations & LLM pipelines',
-        'Event-driven integrations (Kafka, REST) & CI/CD automation',
-      ],
+      canvasHint: 'Move cursor · Click for kinetic wave',
+      quickLinksLabel: 'Direct channels',
     },
     about: {
-      sectionIndex: '01',
-      eyebrow: 'About',
+      eyebrow: '01 — About',
       title: 'Engineering rigor with business acumen',
       paragraphs: [
         'I bring over 5 years of hands-on engineering experience across the Salesforce ecosystem and enterprise integrations — from multinational technology corporations to mission-critical banking systems. My focus goes beyond writing code: I design solutions that genuinely save time, eliminate manual errors, and deliver measurable business value.',
         'Alongside enterprise CRM architecture, I focus heavily on designing AI agents, local and cloud LLM pipelines, and end-to-end business process automation. Combining formal backgrounds in both software development and business management allows me to bridge executive strategy and deep system architecture.',
       ],
+      factsTitle: 'Contractor Snapshot',
+      facts: [
+        { label: 'Experience', value: '5+ years (Salesforce & Enterprise)' },
+        { label: 'Certification', value: 'Salesforce Certified Agentforce Specialist' },
+        { label: 'Legal Status', value: 'Independent Contractor · ID 22202749' },
+        { label: 'Location', value: 'Brno Region / Prague · Remote (EU)' },
+      ],
       pillars: [
         {
-          icon: 'enterprise',
+          number: '01',
           title: 'Enterprise Salesforce & CRM',
           description:
             'System architecture, Apex, LWC, CPQ, Omni-Channel, and mission-critical integrations across banking and global tech.',
           tags: ['Apex & LWC', 'Service & Sales Cloud', 'CPQ & Omni-Channel'],
         },
         {
-          icon: 'ai',
+          number: '02',
           title: 'Agentic AI & Automation',
           description:
             'Designing autonomous AI workflows, MCP integrations, and internal tooling that replace repetitive operational overhead.',
           tags: ['Agentforce & LLM', 'MCP Servers', 'Process Automation'],
         },
         {
-          icon: 'business',
+          number: '03',
           title: 'Business & Product',
           description:
-            'Hands-on leadership running a registered company, scaling an e-commerce brand, and shipping client web systems end-to-end.',
-          tags: ['Advanthon s.r.o.', 'E-commerce', 'End-to-End Delivery'],
+            'Hands-on leadership running a registered venture, scaling an e-commerce brand, and shipping client web systems end-to-end.',
+          tags: ['Product Ownership', 'E-commerce', 'End-to-End Delivery'],
         },
       ],
     },
     projects: {
-      sectionIndex: '02',
-      eyebrow: 'Selected Projects',
+      eyebrow: '02 — Selected Projects',
       title: 'Systems shipped across enterprise & independent R&D',
       subtitle:
         'A curated selection spanning banking CRM telephony integrations, agentic AI infrastructure, automated tax pipelines, and full-stack products.',
@@ -544,6 +538,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       items: [
         {
           id: 'enterprise-telephony-crm',
+          index: '01',
           category: 'enterprise',
           categoryLabel: 'Enterprise & Salesforce',
           title: 'Enterprise Telephony & CRM Integration (Banking Sector)',
@@ -574,6 +569,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'agentic-design-framework',
+          index: '02',
           category: 'ai',
           categoryLabel: 'AI & Automation',
           title: 'Agentic Design Framework',
@@ -606,6 +602,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'dph-pipeline',
+          index: '03',
           category: 'ai',
           categoryLabel: 'AI & Automation',
           title: 'Accounting & Tax Reporting Automation (VAT Pipeline)',
@@ -634,6 +631,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'angrygains-ecommerce',
+          index: '04',
           category: 'web',
           categoryLabel: 'Web & E-commerce',
           title: 'AngryGains – E-commerce & Sports Nutrition Brand',
@@ -662,6 +660,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'desktop-ai-education-apps',
+          index: '05',
           category: 'ai',
           categoryLabel: 'AI & Automation',
           title: 'Interactive Desktop AI & Educational Applications',
@@ -692,6 +691,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
         {
           id: 'zdrave-packy-web',
+          index: '06',
           category: 'web',
           categoryLabel: 'Web & E-commerce',
           title: 'Zdravé Packy – Client Web & Technical SEO',
@@ -721,8 +721,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ],
     },
     techStack: {
-      sectionIndex: '03',
-      eyebrow: 'Technologies & Domains',
+      eyebrow: '03 — Technologies & Domains',
       title: 'Production-tested stack without fluff',
       subtitle:
         'Core platforms, languages, and infrastructure I use daily to deliver enterprise CRM systems, AI agents, and full-stack automation.',
@@ -788,11 +787,10 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ],
     },
     timeline: {
-      sectionIndex: '04',
-      eyebrow: 'Experience & Education',
+      eyebrow: '04 — Experience & Education',
       title: 'Career trajectory & academic foundation',
       subtitle:
-        'Combining enterprise engineering across banking and global tech teams with entrepreneurship and dual academic degrees.',
+        'Combining enterprise engineering across banking and global tech teams with independent contracting, entrepreneurship, and dual degrees.',
       experienceHeading: 'Career Timeline',
       educationHeading: 'Education & Certifications',
       currentBadge: 'Present',
@@ -802,7 +800,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         {
           period: '2026 – Present',
           role: 'Senior Salesforce Developer',
-          organization: 'Contractor – Česká spořitelna via Team8',
+          organization: 'Independent Contractor – Česká spořitelna via Team8',
           description:
             'Banking CRM architecture and development, enterprise telephony integration, agentic AI workflows, and CI/CD automation.',
           isCurrent: true,
@@ -816,11 +814,11 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           role: 'Managing Director & Co-founder',
           organization: 'Advanthon s.r.o.',
           description:
-            'Company leadership, operation of the AngryGains.cz e-commerce brand, and delivery of custom web and automation solutions.',
+            'Co-founder and operator of the proprietary AngryGains.cz sports nutrition e-commerce brand and selected product ventures.',
           isCurrent: true,
           highlights: [
-            'Full ownership of B2B/D2C delivery, operations, and commercial strategy',
-            'Engineering custom AI automation pipelines, client websites, and internal tools',
+            'Full ownership of AngryGains D2C operations, automation, and commercial strategy',
+            'First-hand business and product experience applied directly to software architecture',
           ],
         },
         {
@@ -854,26 +852,30 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ],
     },
     contact: {
-      sectionIndex: '05',
-      eyebrow: 'Contact',
+      eyebrow: '05 — Contact',
       headline: 'Have an interesting project or looking for senior engineering leadership?',
       subtext:
-        "I'd be glad to discuss collaboration opportunities in Salesforce architecture, AI automation, or custom full-stack engineering.",
+        "I'd be glad to discuss B2B collaboration in Salesforce architecture, AI automation, or custom full-stack engineering.",
       primaryEmailCta: 'Send an Email',
       copyEmailLabel: 'Copy Email',
       copiedEmailLabel: 'Email Copied',
       directChannelsTitle: 'Direct Channels',
-      companyCardTitle: 'Business & B2B Details',
-      companyName: 'Advanthon s.r.o.',
-      companyIcoLabel: 'Company ID (IČO)',
-      companyIcoValue: '19429037',
-      companyLocation: 'Czech Republic · Remote & Prague',
+      billingCardTitle: 'Contractor & Billing Details',
+      billingName: 'Tomáš Kanský',
+      billingLegalForm: 'Registered Sole Proprietor (OSVČ, Czech Republic)',
+      billingIcoLabel: 'Business ID (IČO)',
+      billingIcoValue: '22202749',
+      billingAddressLabel: 'Registered Seat',
+      billingAddressValue: 'U Mlýnka 1072/6a, 664 91 Oslavany',
+      billingBaseLabel: 'Engagement',
+      billingBaseValue: 'B2B Contractor · Remote / CZ / EU',
       email: 'info@tomas-kansky.cz',
       githubDisplay: 'github.com/tomas-kansky',
       githubUrl: 'https://github.com/tomas-kansky',
       linkedinDisplay: 'linkedin.com/in/tomas-kansky',
       linkedinUrl: 'https://www.linkedin.com/in/tomas-kansky/',
-      footerCopyright: '© 2026 Tomáš Kanský | Advanthon s.r.o. (IČO: 19429037)',
+      footerCopyright:
+        '© 2026 Tomáš Kanský · Business ID (IČO): 22202749 · Independent IT Contractor',
       footerTagline: 'Enterprise Salesforce & Agentic AI Architecture',
     },
   },

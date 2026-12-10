@@ -41,7 +41,7 @@ export function Navbar() {
     <div
       role="group"
       aria-label={content.a11y.switchLanguage}
-      className="inline-flex items-center rounded-lg border border-[#1E293B] bg-[#0F1626] p-0.5"
+      className="inline-flex items-center rounded-full border border-[#E4E4DE] bg-[#FFFFFF] p-0.5"
     >
       {(['cs', 'en'] as Language[]).map((lang) => {
         const isActive = language === lang;
@@ -52,12 +52,12 @@ export function Navbar() {
             type="button"
             onClick={() => setLanguage(lang)}
             aria-pressed={isActive}
-            className={`cursor-pointer rounded-md font-mono text-xs font-medium transition-colors ${
-              compact ? 'px-2 py-1' : 'px-2.5 py-1'
+            className={`cursor-pointer rounded-full font-mono text-xs font-medium transition-colors ${
+              compact ? 'px-2.5 py-1' : 'px-3 py-1'
             } ${
               isActive
-                ? 'bg-[#38BDF8]/15 text-[#38BDF8] ring-1 ring-[#38BDF8]/40'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                ? 'bg-[#111215] text-[#F7F7F5]'
+                : 'text-[#525866] hover:text-[#111215]'
             }`}
           >
             {label}
@@ -68,26 +68,25 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1E293B]/90 bg-[#0B0F19]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E4E4DE] bg-[#F7F7F5]/85 backdrop-blur-md">
       <nav
         aria-label="Primary"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <a
           href="#top"
-          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-md"
+          className="group flex items-baseline gap-2.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#1E293B] bg-[#0F1626] font-mono text-xs font-semibold tracking-tight text-[#F8FAFC] transition-colors group-hover:border-[#38BDF8]/50">
-            T<span className="text-[#38BDF8]">K</span>
+          <span className="inline-flex items-center gap-2 font-display text-base font-bold tracking-tight text-[#111215]">
+            <span>{content.nav.brand}</span>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[#2563EB] transition-transform group-hover:scale-125"
+            />
           </span>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-[#F8FAFC]">
-              {content.nav.brand}
-            </span>
-            <span className="hidden font-mono text-[11px] text-[#64748B] sm:block">
-              {content.nav.brandRole}
-            </span>
-          </div>
+          <span className="hidden font-mono text-[11px] text-[#787F8E] lg:inline">
+            {content.nav.brandMeta}
+          </span>
         </a>
 
         {/* Desktop navigation */}
@@ -101,8 +100,8 @@ export function Navbar() {
                     href={`#${item.id}`}
                     className={`text-sm font-medium transition-colors ${
                       isActive
-                        ? 'text-[#38BDF8]'
-                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                        ? 'text-[#2563EB]'
+                        : 'text-[#525866] hover:text-[#111215]'
                     }`}
                   >
                     {item.label}
@@ -112,11 +111,11 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-3 border-l border-[#1E293B] pl-5">
+          <div className="flex items-center gap-3 border-l border-[#E4E4DE] pl-5">
             {renderLanguageToggle()}
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-lg bg-[#38BDF8] px-4 py-2 text-sm font-semibold text-[#0B0F19] transition-colors hover:bg-[#7DD3FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19]"
+              className="inline-flex items-center justify-center rounded-full bg-[#111215] px-4 py-2 text-sm font-medium text-[#F7F7F5] transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F5]"
             >
               {content.nav.cta}
             </a>
@@ -131,7 +130,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? content.a11y.closeMenu : content.a11y.openMenu}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#1E293B] bg-[#0F1626] text-[#F8FAFC] transition-colors hover:border-[#38BDF8]/50"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E4E4DE] bg-[#FFFFFF] text-[#111215] transition-colors hover:border-[#111215]"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -140,7 +139,7 @@ export function Navbar() {
 
       {/* Mobile dropdown menu */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#1E293B] bg-[#0B0F19]/95 px-4 py-4 backdrop-blur-md md:hidden">
+        <div className="border-t border-[#E4E4DE] bg-[#F7F7F5] px-4 py-4 md:hidden">
           <ul className="flex flex-col gap-1">
             {content.nav.links.map((item) => {
               const isActive = activeSection === item.id;
@@ -151,8 +150,8 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#38BDF8]/10 text-[#38BDF8]'
-                        : 'text-[#94A3B8] hover:bg-[#0F1626] hover:text-[#F8FAFC]'
+                        ? 'bg-[#2563EB]/10 text-[#2563EB]'
+                        : 'text-[#525866] hover:bg-[#FFFFFF] hover:text-[#111215]'
                     }`}
                   >
                     {item.label}
@@ -164,7 +163,7 @@ export function Navbar() {
           <a
             href="#contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-3 flex w-full items-center justify-center rounded-lg bg-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-[#0B0F19] transition-colors hover:bg-[#7DD3FC]"
+            className="mt-3 flex w-full items-center justify-center rounded-full bg-[#111215] px-4 py-2.5 text-sm font-medium text-[#F7F7F5] transition-colors hover:bg-[#2563EB]"
           >
             {content.nav.cta}
           </a>

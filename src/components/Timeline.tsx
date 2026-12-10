@@ -9,75 +9,69 @@ export function Timeline() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="border-b border-[#1E293B]/80 py-20 sm:py-24"
+      className="border-b border-[#E4E4DE] bg-[#F7F7F5] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index={content.timeline.sectionIndex}
           eyebrow={content.timeline.eyebrow}
           title={content.timeline.title}
           subtitle={content.timeline.subtitle}
           titleId="experience-heading"
+          theme="light"
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Career Timeline */}
           <div className="lg:col-span-7">
-            <h3 className="mb-6 font-mono text-xs font-medium tracking-wider text-[#64748B] uppercase">
+            <h3 className="mb-6 font-mono text-xs font-medium tracking-widest text-[#787F8E] uppercase">
               {content.timeline.experienceHeading}
             </h3>
 
-            <ol className="relative space-y-8 border-l border-[#1E293B] pl-6 sm:pl-8">
+            <ol className="relative space-y-6 border-l border-[#D4D4CE] pl-6 sm:pl-8">
               {content.timeline.experiences.map((exp) => (
                 <li key={`${exp.period}-${exp.role}`} className="relative">
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[31px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border sm:-left-[39px] ${
+                    className={`absolute -left-[30px] top-6 flex h-3 w-3 items-center justify-center rounded-full border sm:-left-[38px] ${
                       exp.isCurrent
-                        ? 'border-[#38BDF8] bg-[#38BDF8]/25 shadow-[0_0_12px_rgba(56,189,248,0.6)]'
-                        : 'border-[#334155] bg-[#0F1626]'
+                        ? 'border-[#2563EB] bg-[#2563EB]'
+                        : 'border-[#A1A1AA] bg-[#F7F7F5]'
                     }`}
-                  >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        exp.isCurrent ? 'bg-[#38BDF8]' : 'bg-[#64748B]'
-                      }`}
-                    />
-                  </span>
+                  />
 
-                  <div className="rounded-2xl border border-[#1E293B] bg-[#0F1626] p-5 transition-colors hover:border-[#38BDF8]/35 sm:p-6">
+                  <div className="rounded-2xl border border-[#E4E4DE] bg-[#FFFFFF] p-6 transition-colors hover:border-[#111215]/30">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-medium text-[#38BDF8]">
+                      <span className="font-mono text-xs font-medium text-[#2563EB]">
                         {exp.period}
                       </span>
                       {exp.isCurrent && (
-                        <span className="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#38BDF8] uppercase">
+                        <span className="rounded-full border border-[#2563EB]/25 bg-[#2563EB]/8 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#2563EB] uppercase">
                           {content.timeline.currentBadge}
                         </span>
                       )}
                     </div>
 
-                    <h4 className="mt-2 text-lg font-semibold text-[#F8FAFC]">
+                    <h4 className="mt-2 font-display text-lg font-semibold text-[#111215]">
                       {exp.role}
                     </h4>
-                    <p className="text-sm font-medium text-[#94A3B8]">
+                    <p className="text-sm font-medium text-[#525866]">
                       {exp.organization}
                     </p>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#525866]">
                       {exp.description}
                     </p>
 
-                    <ul className="mt-4 space-y-1.5 border-t border-[#1E293B] pt-3.5">
+                    <ul className="mt-4 space-y-1.5 border-t border-[#E4E4DE] pt-3.5">
                       {exp.highlights.map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-[#94A3B8]"
+                          className="flex items-start gap-2 text-xs leading-relaxed text-[#525866]"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#38BDF8]"
+                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#2563EB]"
                           />
                           <span>{highlight}</span>
                         </li>
@@ -91,7 +85,7 @@ export function Timeline() {
 
           {/* Education & Certifications */}
           <div className="lg:col-span-5">
-            <h3 className="mb-6 font-mono text-xs font-medium tracking-wider text-[#64748B] uppercase">
+            <h3 className="mb-6 font-mono text-xs font-medium tracking-widest text-[#787F8E] uppercase">
               {content.timeline.educationHeading}
             </h3>
 
@@ -101,25 +95,31 @@ export function Timeline() {
                 return (
                   <div
                     key={item.program}
-                    className={`rounded-2xl border p-5 transition-colors ${
+                    className={`rounded-2xl border p-6 transition-colors ${
                       isCert
-                        ? 'border-[#38BDF8]/35 bg-[#0F1626]'
-                        : 'border-[#1E293B] bg-[#0F1626] hover:border-[#38BDF8]/30'
+                        ? 'border-[#111215] bg-[#111215] text-[#F7F7F5]'
+                        : 'border-[#E4E4DE] bg-[#FFFFFF] text-[#111215] hover:border-[#111215]/30'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/25 bg-[#38BDF8]/10 text-[#38BDF8]">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-mono text-xs ${
+                          isCert ? 'text-[#60A5FA]' : 'text-[#787F8E]'
+                        }`}
+                      >
                         {isCert ? (
-                          <Award className="h-5 w-5" />
+                          <Award className="h-3.5 w-3.5" />
                         ) : (
-                          <GraduationCap className="h-5 w-5" />
+                          <GraduationCap className="h-3.5 w-3.5" />
                         )}
-                      </div>
+                        <span>{item.institution}</span>
+                      </span>
+
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
                           isCert
-                            ? 'border border-[#38BDF8]/30 bg-[#38BDF8]/10 text-[#38BDF8]'
-                            : 'border border-[#1E293B] bg-[#0B0F19] text-[#94A3B8]'
+                            ? 'border border-white/20 bg-white/10 text-[#F7F7F5]'
+                            : 'border border-[#E4E4DE] bg-[#F7F7F5] text-[#525866]'
                         }`}
                       >
                         {isCert
@@ -128,10 +128,7 @@ export function Timeline() {
                       </span>
                     </div>
 
-                    <p className="mt-4 font-mono text-xs text-[#64748B]">
-                      {item.institution}
-                    </p>
-                    <h4 className="mt-1 text-base font-semibold text-[#F8FAFC]">
+                    <h4 className="mt-3 font-display text-base font-semibold">
                       {item.program}
                     </h4>
                   </div>

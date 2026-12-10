@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --color-canvas: #0B0F19;
-  --color-surface: #0F1626;
-  --color-surface-elevated: #131C31;
-  --color-border-muted: #1E293B;
-  --color-ink: #F8FAFC;
-  --color-ink-muted: #94A3B8;
-  --color-ink-subtle: #64748B;
-  --color-accent: #38BDF8;
-  --color-accent-hover: #7DD3FC;
+  --color-paper: #F7F7F5;
+  --color-surface: #FFFFFF;
+  --color-obsidian: #0E1014;
+  --color-obsidian-card: #151820;
+  --color-ink: #111215;
+  --color-ink-secondary: #525866;
+  --color-ink-muted: #787F8E;
+  --color-hairline: #E4E4DE;
+  --color-cobalt: #2563EB;
+  --color-cobalt-hover: #1D4ED8;
 }
 
 @layer base {
   html {
-    background-color: #0B0F19;
-    color: #F8FAFC;
+    background-color: #F7F7F5;
+    color: #111215;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -31,39 +33,36 @@
   }
 
   body {
-    background-color: #0B0F19;
-    color: #F8FAFC;
+    background-color: #F7F7F5;
+    color: #111215;
     overflow-x: hidden;
   }
 
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
   ::selection {
-    background-color: rgba(56, 189, 248, 0.25);
-    color: #F8FAFC;
+    background-color: rgba(37, 99, 235, 0.16);
+    color: #111215;
   }
 }
 
-.bg-arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Custom subtle dark scrollbar */
+/* Custom subtle light scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0F19;
+  background: #F7F7F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #D4D4CE;
   border-radius: 9999px;
-  border: 2px solid #0B0F19;
+  border: 2px solid #F7F7F5;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #A1A1AA;
 }

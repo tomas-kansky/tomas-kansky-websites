@@ -11,10 +11,10 @@ function PortfolioShell() {
   const { content } = useLanguage();
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F7F7F5] text-[#111215]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#38BDF8] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B0F19]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#111215] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F7F7F5]"
       >
         {content.a11y.skipToContent}
       </a>
