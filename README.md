@@ -11,7 +11,8 @@ Moderní dvojjazyčné (CZ / EN) osobní portfolio pro **Tomáše Kanského** �
 - **SEO & Strukturovaná data:** OpenGraph, Twitter Card a Schema.org `Person` JSON-LD pro fyzickou osobu (`IČO: 22202749`).
 
 ## 🚀 Lokální vývoj & Nasazení
-- **Živá verze (Cloudflare Workers):** https://tomas-kansky-websites.tomas-kansky.workers.dev
+- **Produkční doména:** https://tomas-kansky.cz (`www.tomas-kansky.cz`)
+- **Cloudflare Workers URL:** https://tomas-kansky-websites.tomas-kansky.workers.dev
 
 ```bash
 npm install

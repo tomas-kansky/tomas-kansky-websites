@@ -1,27 +1,115 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from 'react';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 import { InteractiveFieldCanvas } from './InteractiveFieldCanvas';
 
+function clampHintPosition(
+  clientX: number,
+  clientY: number,
+  container: HTMLElement
+): { x: number; y: number } {
+  const rect = container.getBoundingClientRect();
+  const rawX = clientX - rect.left + 16;
+  const rawY = clientY - rect.top + 18;
+  const maxX = Math.max(16, rect.width - 210);
+  const maxY = Math.max(16, rect.height - 44);
+
+  return {
+    x: Math.min(Math.max(16, rawX), maxX),
+    y: Math.min(Math.max(16, rawY), maxY),
+  };
+}
+
 export function Hero() {
   const { content } = useLanguage();
   const heroRef = useRef<HTMLElement | null>(null);
+  const dwellTimerRef = useRef<number | null>(null);
+  const hasClickedWaveRef = useRef(false);
+
+  const [showClickHint, setShowClickHint] = useState(false);
+  const [hintPos, setHintPos] = useState({ x: 0, y: 0 });
+
+  const clearDwellTimer = () => {
+    if (dwellTimerRef.current !== null) {
+      window.clearTimeout(dwellTimerRef.current);
+      dwellTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearDwellTimer();
+  }, []);
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+
+    const target = event.target as HTMLElement | null;
+    if (target && target.closest('a, button')) {
+      clearDwellTimer();
+      setShowClickHint(false);
+      return;
+    }
+
+    const container = heroRef.current;
+    if (!container) return;
+
+    setHintPos(clampHintPosition(event.clientX, event.clientY, container));
+
+    if (!hasClickedWaveRef.current && dwellTimerRef.current === null && !showClickHint) {
+      dwellTimerRef.current = window.setTimeout(() => {
+        dwellTimerRef.current = null;
+        if (!hasClickedWaveRef.current) {
+          setShowClickHint(true);
+        }
+      }, 1400);
+    }
+  };
+
+  const handlePointerLeave = () => {
+    clearDwellTimer();
+    setShowClickHint(false);
+  };
+
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    const target = event.target as HTMLElement | null;
+    if (target && target.closest('a, button')) {
+      return;
+    }
+    hasClickedWaveRef.current = true;
+    clearDwellTimer();
+    setShowClickHint(false);
+  };
 
   return (
     <section
       ref={heroRef}
       id="top"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onClick={handleClick}
       className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-[#E4E4DE] bg-[#F7F7F5]"
     >
       {/* Interactive kinetic vector-flow canvas */}
-      <InteractiveFieldCanvas containerRef={heroRef} />
+      <InteractiveFieldCanvas containerRef={heroRef as RefObject<HTMLElement | null>} />
 
       {/* Subtle warm radial paper readability mask behind typography */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_46%,rgba(247,247,245,0.92)_0%,rgba(247,247,245,0.68)_42%,rgba(247,247,245,0.18)_78%)]"
       />
+
+      {/* Discreet cursor-dwell hint for the kinetic ripple */}
+      <div
+        aria-hidden="true"
+        style={{ transform: `translate3d(${hintPos.x}px, ${hintPos.y}px, 0)` }}
+        className={`pointer-events-none absolute left-0 top-0 z-20 hidden items-center gap-2 rounded-full border border-[#E4E4DE]/90 bg-[#FFFFFF]/80 px-3 py-1 font-mono text-[11px] text-[#525866] shadow-xs backdrop-blur-sm transition-opacity duration-500 sm:inline-flex ${
+          showClickHint ? 'opacity-85' : 'opacity-0'
+        }`}
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]/75" />
+        <span>{content.hero.canvasHint}</span>
+      </div>
 
       {/* Main editorial centerpiece */}
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28">
@@ -101,10 +189,6 @@ export function Hero() {
               <span>{content.contact.email}</span>
             </a>
           </div>
-
-          <p className="hidden font-mono text-[11px] text-[#787F8E] sm:block">
-            {content.hero.canvasHint}
-          </p>
         </div>
       </div>
     </section>

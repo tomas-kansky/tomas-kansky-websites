@@ -34,7 +34,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Jsem Tomáš Kanský. Navrhuji a vyvíjím škálovatelná řešení na platformě Salesforce, stavím multi-agentní AI workflow a měním složité firemní procesy v čistý, udržitelný kód.',
       primaryCta: 'Spojme se',
       secondaryCta: 'Vybrané projekty',
-      canvasHint: 'Pohybuj myší · Klikni pro kinetickou vlnu',
+      canvasHint: 'Klikni pro kinetickou vlnu',
       quickLinksLabel: 'Přímé kanály',
     },
     about: {
@@ -473,7 +473,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         "I'm Tomáš Kanský. I architect and engineer scalable solutions on the Salesforce platform, build multi-agent AI workflows, and turn complex business processes into clean, maintainable code.",
       primaryCta: "Let's Connect",
       secondaryCta: 'Selected Projects',
-      canvasHint: 'Move cursor · Click for kinetic wave',
+      canvasHint: 'Click for kinetic wave',
       quickLinksLabel: 'Direct channels',
     },
     about: {
