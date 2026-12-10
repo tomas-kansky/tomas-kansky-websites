@@ -9,12 +9,16 @@ Moderní dvojjazyčné (CZ / EN) osobní portfolio pro **Tomáše Kanského** �
 - **Interaktivní sekce projektů:** Filtrování podle kategorií (`Enterprise & Salesforce`, `AI & Automatizace`, `Web & E-commerce`) a detailní modální okno pro každý projekt.
 - **SEO & Strukturovaná data:** OpenGraph, Twitter Card a Schema.org `Person` JSON-LD.
 
-## 🚀 Lokální vývoj
+## 🚀 Lokální vývoj & Nasazení
+- **Živá verze (Cloudflare Workers):** https://tomas-kansky-websites.tomas-kansky.workers.dev
+
 ```bash
 npm install
-npm run dev      # vývojový server
-npm run lint     # typová kontrola (tsc --noEmit)
-npm run build    # produkční build do dist/
+npm run dev            # vývojový server
+npm run lint           # typová kontrola (tsc --noEmit)
+npm run build          # produkční build do dist/
+npm run deploy:dry-run # lokální kontrola Cloudflare Workers balíčku
+npm run deploy         # build a nasazení na Cloudflare Workers
 ```
 
 ## 🤖 Agentic Design Framework

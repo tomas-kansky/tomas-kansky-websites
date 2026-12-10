@@ -8,6 +8,7 @@ node_modules/
 dist/
 build/
 .vite/
+.wrangler/
 *.tsbuildinfo
 
 # OS & Editor
