@@ -1,0 +1,13 @@
+# Environment & secrets
+.env
+.env.*
+.dev.vars
+
+# Dependencies & build
+node_modules/
+dist/
+build/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
