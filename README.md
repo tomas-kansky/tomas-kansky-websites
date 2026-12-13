@@ -8,11 +8,10 @@ Moderní dvojjazyčné (CZ / EN) osobní portfolio pro **Tomáše Kanského** �
 - **Interaktivní Hero Canvas:** Vlastní 60fps HTML5 `<canvas>` (`InteractiveFieldCanvas`) reagující na pohyb kurzoru a kliknutí (pružinová fyzika, magnetické proudění a kinetické vlny).
 - **Dvojjazyčnost (CZ / EN):** Plně typovaný obsahový slovník s přepínačem v navigaci (`?lang=en` / `localStorage`) včetně dynamické aktualizace `<html lang>` a SEO meta tagů.
 - **Interaktivní sekce projektů:** Filtrování podle kategorií (`Enterprise & Salesforce`, `AI & Automatizace`, `Web & E-commerce`) a detailní modální okno pro každý projekt.
-- **SEO & Strukturovaná data:** OpenGraph, Twitter Card a Schema.org `Person` JSON-LD pro fyzickou osobu (`IČO: 22202749`).
+- **SEO & Strukturovaná data:** `robots.txt`, `sitemap.xml` (`hreflang` CZ/EN), OpenGraph, Twitter Card, `301` přesměrování `www` → apex a Schema.org `Person` JSON-LD pro fyzickou osobu (`IČO: 22202749`).
 
 ## 🚀 Lokální vývoj & Nasazení
-- **Produkční doména:** https://tomas-kansky.cz (`www.tomas-kansky.cz`)
-- **Cloudflare Workers URL:** https://tomas-kansky-websites.tomas-kansky.workers.dev
+- **Produkční doména:** https://tomas-kansky.cz (`www.tomas-kansky.cz` → 301 přesměrování na kanonický apex)
 
 ```bash
 npm install
