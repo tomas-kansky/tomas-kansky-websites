@@ -2,6 +2,7 @@ import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
+import { Playground } from './components/Playground';
 import { Projects } from './components/Projects';
 import { TechStack } from './components/TechStack';
 import { Timeline } from './components/Timeline';
@@ -25,6 +26,7 @@ function PortfolioShell() {
         <Hero />
         <About />
         <Projects />
+        <Playground />
         <TechStack />
         <Timeline />
       </main>

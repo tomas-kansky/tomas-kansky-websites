@@ -5,7 +5,7 @@ export type ProjectCategoryKey = 'all' | 'enterprise' | 'ai' | 'web';
 export type TechDomainKey = 'salesforce' | 'ai' | 'backend' | 'devops';
 
 export interface NavLinkItem {
-  id: 'about' | 'projects' | 'tech-stack' | 'experience';
+  id: 'about' | 'projects' | 'playground' | 'tech-stack' | 'experience';
   label: string;
 }
 
@@ -40,6 +40,20 @@ export interface ProjectItem {
       url: string;
     };
   };
+}
+
+export interface PlaygroundItem {
+  id: string;
+  index: string;
+  subdomain: string;
+  url: string;
+  statusLabel: string;
+  title: string;
+  description: string;
+  craftLabel: string;
+  craftSummary: string;
+  techStack: string[];
+  ctaLabel: string;
 }
 
 export interface TechDomain {
@@ -116,6 +130,12 @@ export interface PortfolioContent {
       close: string;
     };
     items: ProjectItem[];
+  };
+  playground: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: PlaygroundItem[];
   };
   techStack: {
     eyebrow: string;

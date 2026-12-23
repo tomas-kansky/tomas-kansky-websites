@@ -20,6 +20,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       links: [
         { id: 'about', label: 'O mně' },
         { id: 'projects', label: 'Projekty' },
+        { id: 'playground', label: 'Playground' },
         { id: 'tech-stack', label: 'Tech Stack' },
         { id: 'experience', label: 'Zkušenosti' },
       ],
@@ -281,6 +282,36 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         },
       ],
     },
+    playground: {
+      eyebrow: 'Playground · Živé ukázky',
+      title: 'Interaktivní ukázky naživo',
+      subtitle:
+        'Vybrané experimenty a menší produkty nasazené na vlastních subdoménách – prostor, kde si můžete moje inženýrské řemeslo rovnou vyzkoušet v prohlížeči.',
+      items: [
+        {
+          id: 'cz-wordle',
+          index: '01',
+          subdomain: 'wordle.tomas-kansky.cz',
+          url: 'https://wordle.tomas-kansky.cz',
+          statusLabel: 'Živá ukázka',
+          title: 'CZ Wordle — Česká slovní hra s plnou diakritikou',
+          description:
+            'Česká varianta hry Wordle zaměřená na 4písmenná slova, kde se háčky a čárky hádají i vyhodnocují jako samostatné znaky. Nabízí denní výzvu, volný režim, vlastní 41znakou českou klávesnici i offline perzistenci statistik.',
+          craftLabel: 'Technologie & řemeslo',
+          craftSummary:
+            'Přísný TypeScript a čistá separace herního enginu od UI, dvoufázové vyhodnocování duplicitních znaků nad Unicode NFC, reprodukovatelná datová pipeline na čištění slovníku, 26 unit testů (Vitest), AI-ready kontrakt pro budoucí nápovědy a edge nasazení přes Cloudflare Workers.',
+          techStack: [
+            'React 19',
+            'TypeScript (strict)',
+            'Tailwind CSS v4',
+            'Vitest',
+            'Unicode NFC',
+            'Cloudflare Workers',
+          ],
+          ctaLabel: 'Spustit živou ukázku',
+        },
+      ],
+    },
     techStack: {
       eyebrow: '03 — Technologie a domény',
       title: 'Technologický stack bez zbytečných kudrlinek',
@@ -459,6 +490,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       links: [
         { id: 'about', label: 'About' },
         { id: 'projects', label: 'Projects' },
+        { id: 'playground', label: 'Playground' },
         { id: 'tech-stack', label: 'Tech Stack' },
         { id: 'experience', label: 'Experience' },
       ],
@@ -717,6 +749,36 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
               'Complete technical SEO setup and verified search engine indexing',
             ],
           },
+        },
+      ],
+    },
+    playground: {
+      eyebrow: 'Playground · Live Demos',
+      title: 'Interactive live demos',
+      subtitle:
+        'Selected experiments and focused web apps deployed on dedicated subdomains — a live sandbox to experience my engineering craft directly in the browser.',
+      items: [
+        {
+          id: 'cz-wordle',
+          index: '01',
+          subdomain: 'wordle.tomas-kansky.cz',
+          url: 'https://wordle.tomas-kansky.cz',
+          statusLabel: 'Live Demo',
+          title: 'CZ Wordle — Czech Word Game with Full Diacritics',
+          description:
+            'A Czech take on Wordle focused on 4-letter words where diacritical marks are guessed and evaluated as distinct characters. Includes a daily challenge, free-play mode, a custom 41-key Czech keyboard, and persistent local statistics.',
+          craftLabel: 'Tech & Craftsmanship',
+          craftSummary:
+            'Strict TypeScript with clean engine/UI separation, two-pass duplicate-letter evaluation over Unicode NFC, reproducible dictionary-sanitization pipeline, 26 unit tests (Vitest), AI-ready provider contracts for future hints, and edge deployment on Cloudflare Workers.',
+          techStack: [
+            'React 19',
+            'TypeScript (strict)',
+            'Tailwind CSS v4',
+            'Vitest',
+            'Unicode NFC',
+            'Cloudflare Workers',
+          ],
+          ctaLabel: 'Launch Live Demo',
         },
       ],
     },

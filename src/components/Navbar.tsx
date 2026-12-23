@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { Language } from '../types/portfolio';
 
-const SECTION_IDS = ['about', 'projects', 'tech-stack', 'experience', 'contact'] as const;
+const SECTION_IDS = ['about', 'projects', 'playground', 'tech-stack', 'experience', 'contact'] as const;
 
 export function Navbar() {
   const { language, setLanguage, content } = useLanguage();
