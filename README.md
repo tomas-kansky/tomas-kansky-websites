@@ -10,7 +10,7 @@ Dvojjazyčné (CZ / EN) osobní portfolio a B2B prezentace pro **Tomáše Kansk�
   - `/` a `/en` — úvodní stránka, profil, důkazy/reference, Playground, tech stack, praxe a poptávkový formulář
   - `/sluzby` a `/en/services` — B2B služby, rozsah dodávek a průběh spolupráce
   - `/projekty/:slug` a `/en/projects/:slug` — 6 samostatných case studies s SVG diagramy architektury, omezeními, rozhodnutími a výsledky
-- **Playground / živé ukázky:** Samostatná sekce s napojením na `wordle.tomas-kansky.cz` (včetně lazy inline náhledu) a připravenou kartou pro `Snow Drive`.
+- **Playground / živé ukázky:** Samostatná sekce s napojením na `wordle.tomas-kansky.cz` a `rally.tomas-kansky.cz` (včetně lazy inline náhledů).
 - **SEO & Strukturovaná data:** `robots.txt`, `sitemap.xml` (16 CZ/EN URL s `hreflang`), OpenGraph obrázek (`public/og-image.png`, `1200×630`), Twitter Card, `301` přesměrování `www` → apex a Schema.org `Person` JSON-LD (`IČO: 22202749`).
 
 ## 🚀 Lokální vývoj & Nasazení

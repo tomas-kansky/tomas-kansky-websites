@@ -152,6 +152,7 @@ export function Playground() {
                           src={item.embedUrl}
                           title={item.title}
                           loading="lazy"
+                          allow="fullscreen"
                           className="h-[560px] w-full border-0"
                         />
                       </div>
