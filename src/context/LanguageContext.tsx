@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { PORTFOLIO_CONTENT } from '../data/portfolioContent';
 import type { Language, PortfolioContent } from '../types/portfolio';
+import { buildPathForRoute, useRouter } from './RouterContext';
 
 interface LanguageContextValue {
   language: Language;
@@ -8,59 +9,63 @@ interface LanguageContextValue {
   content: PortfolioContent;
 }
 
-const STORAGE_KEY = 'tk-lang';
+const SITE_ORIGIN = 'https://tomas-kansky.cz';
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') {
-    return 'cs';
+function upsertMeta(selector: string, attr: 'content' | 'href', value: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute(attr, value);
   }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const queryLang = urlParams.get('lang');
-  if (queryLang === 'en' || queryLang === 'cs') {
-    return queryLang;
-  }
-
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'en' || stored === 'cs') {
-      return stored;
-    }
-  } catch {
-    // Ignore storage access errors in restricted environments
-  }
-
-  return 'cs';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
-
-  const setLanguage = (nextLang: Language) => {
-    setLanguageState(nextLang);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, nextLang);
-    } catch {
-      // Ignore storage access errors
-    }
-  };
-
+  const { route, switchLanguage } = useRouter();
+  const language = route.language;
   const content = PORTFOLIO_CONTENT[language];
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    document.title = content.meta.title;
+    const csPath = buildPathForRoute({ ...route, language: 'cs' });
+    const enPath = buildPathForRoute({ ...route, language: 'en' });
+    const currentPath = language === 'en' ? enPath : csPath;
 
-    const descriptionMeta = document.querySelector('meta[name="description"]');
-    if (descriptionMeta) {
-      descriptionMeta.setAttribute('content', content.meta.description);
+    let pageTitle = content.meta.title;
+    let pageDescription = content.meta.description;
+
+    if (route.kind === 'services') {
+      pageTitle = content.servicesMeta.title;
+      pageDescription = content.servicesMeta.description;
+    } else if (route.kind === 'project') {
+      const matched = content.projects.items.find((item) => item.slug === route.slug);
+      if (matched) {
+        pageTitle = matched.detail.seoTitle;
+        pageDescription = matched.detail.seoDescription;
+      }
     }
-  }, [language, content.meta.title, content.meta.description]);
+
+    const canonicalUrl = `${SITE_ORIGIN}${currentPath === '/' ? '/' : currentPath}`;
+    const csUrl = `${SITE_ORIGIN}${csPath === '/' ? '/' : csPath}`;
+    const enUrl = `${SITE_ORIGIN}${enPath}`;
+
+    document.documentElement.lang = language;
+    document.title = pageTitle;
+
+    upsertMeta('meta[name="description"]', 'content', pageDescription);
+    upsertMeta('link[rel="canonical"]', 'href', canonicalUrl);
+    upsertMeta('link[rel="alternate"][hreflang="cs"]', 'href', csUrl);
+    upsertMeta('link[rel="alternate"][hreflang="en"]', 'href', enUrl);
+    upsertMeta('link[rel="alternate"][hreflang="x-default"]', 'href', csUrl);
+    upsertMeta('meta[property="og:title"]', 'content', pageTitle);
+    upsertMeta('meta[property="og:description"]', 'content', pageDescription);
+    upsertMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    upsertMeta('meta[property="og:locale"]', 'content', language === 'cs' ? 'cs_CZ' : 'en_US');
+    upsertMeta('meta[name="twitter:title"]', 'content', pageTitle);
+    upsertMeta('meta[name="twitter:description"]', 'content', pageDescription);
+  }, [route, language, content]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, content }}>
+    <LanguageContext.Provider value={{ language, setLanguage: switchLanguage, content }}>
       {children}
     </LanguageContext.Provider>
   );

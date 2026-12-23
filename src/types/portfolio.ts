@@ -4,9 +4,22 @@ export type ProjectCategoryKey = 'all' | 'enterprise' | 'ai' | 'web';
 
 export type TechDomainKey = 'salesforce' | 'ai' | 'backend' | 'devops';
 
+export type DiagramSlug =
+  | 'enterprise-telephony-crm'
+  | 'agentic-design-framework'
+  | 'dph-pipeline'
+  | 'angrygains'
+  | 'desktop-ai-apps'
+  | 'zdrave-packy';
+
+export type NavTarget =
+  | { type: 'section'; id: 'about' | 'projects' | 'playground' | 'tech-stack' | 'experience' }
+  | { type: 'route'; kind: 'services' };
+
 export interface NavLinkItem {
-  id: 'about' | 'projects' | 'playground' | 'tech-stack' | 'experience';
+  key: string;
   label: string;
+  target: NavTarget;
 }
 
 export interface FactLedgerItem {
@@ -21,39 +34,36 @@ export interface AboutPillar {
   tags: string[];
 }
 
+export interface ProjectExternalLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectItem {
-  id: string;
+  id: DiagramSlug;
+  slug: DiagramSlug;
   index: string;
   category: Exclude<ProjectCategoryKey, 'all'>;
   categoryLabel: string;
   title: string;
   role: string;
+  period: string;
+  teamContext: string;
+  scale: string;
   description: string;
   architecturalHighlight: string;
   techStack: string[];
+  confidentialityNote?: string;
+  externalLinks?: ProjectExternalLink[];
   detail: {
+    seoTitle: string;
+    seoDescription: string;
     challenge: string;
+    constraints: string[];
+    decisions: string[];
     architecture: string;
     outcomes: string[];
-    externalLink?: {
-      label: string;
-      url: string;
-    };
   };
-}
-
-export interface PlaygroundItem {
-  id: string;
-  index: string;
-  subdomain: string;
-  url: string;
-  statusLabel: string;
-  title: string;
-  description: string;
-  craftLabel: string;
-  craftSummary: string;
-  techStack: string[];
-  ctaLabel: string;
 }
 
 export interface TechDomain {
@@ -65,6 +75,7 @@ export interface TechDomain {
 
 export interface ExperienceItem {
   period: string;
+  location?: string;
   role: string;
   organization: string;
   description: string;
@@ -75,11 +86,56 @@ export interface ExperienceItem {
 export interface EducationItem {
   institution: string;
   program: string;
+  period?: string;
   type: 'degree' | 'certification';
+  credentialId?: string;
+  credentialUrl?: string;
+  verifyLabel?: string;
+  note?: string;
+}
+
+export interface TestimonialItem {
+  quote: string;
+  author: string;
+  context: string;
+  sourceLabel: string;
+  sourceUrl: string;
+}
+
+export interface PlaygroundItem {
+  id: 'wordle' | 'snow-drive';
+  title: string;
+  status: 'live' | 'upcoming';
+  statusLabel: string;
+  subtitle: string;
+  description: string;
+  demonstrates: string[];
+  techStack: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+  embedUrl?: string;
+  openLabel?: string;
+  repoLabel?: string;
+  embedToggleOpen?: string;
+  embedToggleClose?: string;
+  embedDisclaimer?: string;
+}
+
+export interface ServicePackage {
+  number: string;
+  title: string;
+  idealFor: string;
+  description: string;
+  deliverables: string[];
+  typicalScope: string;
 }
 
 export interface PortfolioContent {
   meta: {
+    title: string;
+    description: string;
+  };
+  servicesMeta: {
     title: string;
     description: string;
   };
@@ -88,7 +144,6 @@ export interface PortfolioContent {
     openMenu: string;
     closeMenu: string;
     switchLanguage: string;
-    closeModal: string;
   };
   nav: {
     brand: string;
@@ -105,6 +160,8 @@ export interface PortfolioContent {
     secondaryCta: string;
     canvasHint: string;
     quickLinksLabel: string;
+    trustLabel: string;
+    trustItems: string[];
   };
   about: {
     eyebrow: string;
@@ -121,13 +178,27 @@ export interface PortfolioContent {
     filters: { key: ProjectCategoryKey; label: string }[];
     architecturalLabel: string;
     detailButtonLabel: string;
-    modalLabels: {
+    caseStudyLabels: {
+      backToProjects: string;
+      copyLink: string;
+      linkCopied: string;
       role: string;
+      period: string;
+      teamContext: string;
+      scale: string;
+      diagramLabel: string;
       challenge: string;
+      constraints: string;
+      decisions: string;
       architecture: string;
       outcomes: string;
       techStack: string;
-      close: string;
+      links: string;
+      prevProject: string;
+      nextProject: string;
+      ctaHeading: string;
+      ctaText: string;
+      ctaButton: string;
     };
     items: ProjectItem[];
   };
@@ -135,6 +206,7 @@ export interface PortfolioContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    demonstratesLabel: string;
     items: PlaygroundItem[];
   };
   techStack: {
@@ -155,6 +227,27 @@ export interface PortfolioContent {
     experiences: ExperienceItem[];
     education: EducationItem[];
   };
+  proof: {
+    eyebrow: string;
+    title: string;
+    testimonialLabel: string;
+    certificationsLabel: string;
+    testimonial: TestimonialItem;
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    backHome: string;
+    deliverablesLabel: string;
+    scopeLabel: string;
+    processTitle: string;
+    processSteps: { number: string; title: string; text: string }[];
+    packages: ServicePackage[];
+    ctaHeading: string;
+    ctaText: string;
+    ctaButton: string;
+  };
   contact: {
     eyebrow: string;
     headline: string;
@@ -162,6 +255,22 @@ export interface PortfolioContent {
     primaryEmailCta: string;
     copyEmailLabel: string;
     copiedEmailLabel: string;
+    engagementTitle: string;
+    engagementFacts: FactLedgerItem[];
+    formTitle: string;
+    formSubtitle: string;
+    formNameLabel: string;
+    formNamePlaceholder: string;
+    formEmailLabel: string;
+    formEmailPlaceholder: string;
+    formTopicLabel: string;
+    formTopics: string[];
+    formMessageLabel: string;
+    formMessagePlaceholder: string;
+    formSubmitLabel: string;
+    formCopyBriefLabel: string;
+    formCopiedBriefLabel: string;
+    formNote: string;
     directChannelsTitle: string;
     billingCardTitle: string;
     billingName: string;

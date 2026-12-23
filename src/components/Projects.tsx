@@ -1,22 +1,20 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import type { ProjectCategoryKey, ProjectItem } from '../types/portfolio';
-import { ProjectModal } from './ProjectModal';
+import { getProjectPath, useRouter } from '../context/RouterContext';
+import type { ProjectCategoryKey } from '../types/portfolio';
+import { ProjectDiagram } from './ProjectDiagram';
 import { SectionHeader } from './SectionHeader';
 
 export function Projects() {
-  const { content } = useLanguage();
+  const { language, content } = useLanguage();
+  const { navigate } = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategoryKey>('all');
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
 
   const filteredProjects =
     selectedCategory === 'all'
       ? content.projects.items
       : content.projects.items.filter((project) => project.category === selectedCategory);
-
-  const activeProject: ProjectItem | null =
-    content.projects.items.find((item) => item.id === activeProjectId) ?? null;
 
   const getCountForCategory = (category: ProjectCategoryKey) => {
     if (category === 'all') return content.projects.items.length;
@@ -30,15 +28,13 @@ export function Projects() {
       className="bg-[#0E1014] py-20 text-[#F5F5F3] sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeader
-            eyebrow={content.projects.eyebrow}
-            title={content.projects.title}
-            subtitle={content.projects.subtitle}
-            titleId="projects-heading"
-            theme="dark"
-          />
-        </div>
+        <SectionHeader
+          eyebrow={content.projects.eyebrow}
+          title={content.projects.title}
+          subtitle={content.projects.subtitle}
+          titleId="projects-heading"
+          theme="dark"
+        />
 
         {/* Category Filter Tabs */}
         <div
@@ -80,6 +76,9 @@ export function Projects() {
         <div className="grid gap-6 md:grid-cols-2">
           {filteredProjects.map((project, idx) => {
             const isFeatured = selectedCategory === 'all' && idx === 0;
+            const projectUrl = getProjectPath(project.slug, language);
+            const firstExternalLink = project.externalLinks?.[0];
+
             return (
               <article
                 key={project.id}
@@ -98,7 +97,7 @@ export function Projects() {
                       </span>
                     </div>
                     <span className="font-mono text-[11px] text-[#6B7280]">
-                      {project.role}
+                      {project.period}
                     </span>
                   </div>
 
@@ -109,30 +108,40 @@ export function Projects() {
                   >
                     <div className={isFeatured ? 'lg:col-span-7' : ''}>
                       <h3 className="font-display text-xl font-semibold leading-snug text-[#F5F5F3] sm:text-2xl">
-                        {project.title}
+                        <a
+                          href={projectUrl}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate(projectUrl);
+                          }}
+                          className="transition-colors hover:text-[#60A5FA]"
+                        >
+                          {project.title}
+                        </a>
                       </h3>
 
-                      <p className="mt-3 text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
+                      <p className="mt-1.5 font-mono text-xs text-[#9CA3AF]">
+                        {project.role}
+                      </p>
+
+                      <p className="mt-4 text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
                         {project.description}
                       </p>
                     </div>
 
-                    <div
-                      className={`${
-                        isFeatured ? 'lg:col-span-5 lg:mt-0' : 'mt-5'
-                      } rounded-xl border border-white/10 bg-[#0E1014] p-4`}
-                    >
-                      <p className="font-mono text-[10px] tracking-widest text-[#60A5FA] uppercase">
-                        {content.projects.architecturalLabel}
-                      </p>
-                      <p className="mt-2 text-xs leading-relaxed text-[#D1D5DB]">
+                    <div className={isFeatured ? 'lg:col-span-5' : 'mt-5'}>
+                      <ProjectDiagram slug={project.slug} compact />
+                      <p className="mt-3 text-xs leading-relaxed text-[#CBD5E1]">
+                        <span className="font-mono text-[10px] tracking-wider text-[#60A5FA] uppercase">
+                          {content.projects.architecturalLabel}:{' '}
+                        </span>
                         {project.architecturalHighlight}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                   <div className="flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
                       <span
@@ -144,25 +153,37 @@ export function Projects() {
                     ))}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setActiveProjectId(project.id)}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium text-[#F5F5F3] transition-colors hover:border-[#60A5FA] hover:text-[#60A5FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
-                  >
-                    <span>{content.projects.detailButtonLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {firstExternalLink && (
+                      <a
+                        href={firstExternalLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 font-mono text-[11px] text-[#9CA3AF] transition-colors hover:border-white/40 hover:text-[#F5F5F3]"
+                      >
+                        <span>{firstExternalLink.label}</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
+
+                    <a
+                      href={projectUrl}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(projectUrl);
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F5F5F3] px-4 py-1.5 text-xs font-medium text-[#0E1014] transition-colors hover:bg-[#60A5FA]"
+                    >
+                      <span>{content.projects.detailButtonLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </article>
             );
           })}
         </div>
       </div>
-
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProjectId(null)}
-      />
     </section>
   );
 }

@@ -4,12 +4,17 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Playground } from './components/Playground';
 import { Projects } from './components/Projects';
+import { ProofSection } from './components/ProofSection';
 import { TechStack } from './components/TechStack';
 import { Timeline } from './components/Timeline';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { RouterProvider, useRouter } from './context/RouterContext';
+import { CaseStudyPage } from './pages/CaseStudyPage';
+import { ServicesPage } from './pages/ServicesPage';
 
 function PortfolioShell() {
   const { content } = useLanguage();
+  const { route } = useRouter();
 
   return (
     <div className="min-h-screen bg-[#F7F7F5] text-[#111215]">
@@ -23,12 +28,21 @@ function PortfolioShell() {
       <Navbar />
 
       <main id="main-content">
-        <Hero />
-        <About />
-        <Projects />
-        <Playground />
-        <TechStack />
-        <Timeline />
+        {route.kind === 'project' ? (
+          <CaseStudyPage slug={route.slug} />
+        ) : route.kind === 'services' ? (
+          <ServicesPage />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Projects />
+            <Playground />
+            <ProofSection />
+            <TechStack />
+            <Timeline />
+          </>
+        )}
       </main>
 
       <Contact />
@@ -38,9 +52,11 @@ function PortfolioShell() {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <PortfolioShell />
-    </LanguageProvider>
+    <RouterProvider>
+      <LanguageProvider>
+        <PortfolioShell />
+      </LanguageProvider>
+    </RouterProvider>
   );
 }
 

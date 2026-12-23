@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import type { Language } from '../types/portfolio';
+import { getHomePath, getServicesPath, useRouter } from '../context/RouterContext';
+import type { Language, NavLinkItem } from '../types/portfolio';
 
-const SECTION_IDS = ['about', 'projects', 'playground', 'tech-stack', 'experience', 'contact'] as const;
+const SECTION_IDS = ['about', 'projects', 'playground', 'experience', 'contact'] as const;
 
 export function Navbar() {
   const { language, setLanguage, content } = useLanguage();
+  const { route, navigate, navigateToSection } = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
+    if (route.kind !== 'home') {
+      setActiveSection('');
+      return;
+    }
+
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
@@ -35,7 +42,33 @@ export function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [route.kind]);
+
+  const getHref = (item: NavLinkItem): string => {
+    if (item.target.type === 'route') {
+      return getServicesPath(language);
+    }
+    return `${getHomePath(language)}#${item.target.id}`;
+  };
+
+  const isNavActive = (item: NavLinkItem): boolean => {
+    if (item.target.type === 'route') {
+      return route.kind === 'services';
+    }
+    if (route.kind === 'project' && item.target.id === 'projects') {
+      return true;
+    }
+    return route.kind === 'home' && activeSection === item.target.id;
+  };
+
+  const handleNavClick = (item: NavLinkItem, closeMobile = false) => {
+    if (closeMobile) setMobileMenuOpen(false);
+    if (item.target.type === 'route') {
+      navigate(getServicesPath(language));
+    } else {
+      navigateToSection(item.target.id, language);
+    }
+  };
 
   const renderLanguageToggle = (compact = false) => (
     <div
@@ -74,7 +107,11 @@ export function Navbar() {
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
         <a
-          href="#top"
+          href={getHomePath(language)}
+          onClick={(e) => {
+            e.preventDefault();
+            navigate(getHomePath(language));
+          }}
           className="group flex items-baseline gap-2.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
           <span className="inline-flex items-center gap-2 font-display text-base font-bold tracking-tight text-[#111215]">
@@ -84,20 +121,24 @@ export function Navbar() {
               className="h-1.5 w-1.5 rounded-full bg-[#2563EB] transition-transform group-hover:scale-125"
             />
           </span>
-          <span className="hidden font-mono text-[11px] text-[#787F8E] lg:inline">
+          <span className="hidden font-mono text-[11px] text-[#787F8E] xl:inline">
             {content.nav.brandMeta}
           </span>
         </a>
 
         {/* Desktop navigation */}
-        <div className="hidden items-center gap-7 md:flex">
-          <ul className="flex items-center gap-6">
+        <div className="hidden items-center gap-6 md:flex">
+          <ul className="flex items-center gap-5">
             {content.nav.links.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = isNavActive(item);
               return (
-                <li key={item.id}>
+                <li key={item.key}>
                   <a
-                    href={`#${item.id}`}
+                    href={getHref(item)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item);
+                    }}
                     className={`text-sm font-medium transition-colors ${
                       isActive
                         ? 'text-[#2563EB]'
@@ -142,12 +183,15 @@ export function Navbar() {
         <div className="border-t border-[#E4E4DE] bg-[#F7F7F5] px-4 py-4 md:hidden">
           <ul className="flex flex-col gap-1">
             {content.nav.links.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = isNavActive(item);
               return (
-                <li key={item.id}>
+                <li key={item.key}>
                   <a
-                    href={`#${item.id}`}
-                    onClick={() => setMobileMenuOpen(false)}
+                    href={getHref(item)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item, true);
+                    }}
                     className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-[#2563EB]/10 text-[#2563EB]'

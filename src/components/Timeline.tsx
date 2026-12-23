@@ -1,4 +1,4 @@
-import { Award, GraduationCap } from 'lucide-react';
+import { ArrowUpRight, Award, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { SectionHeader } from './SectionHeader';
 
@@ -30,7 +30,6 @@ export function Timeline() {
             <ol className="relative space-y-6 border-l border-[#D4D4CE] pl-6 sm:pl-8">
               {content.timeline.experiences.map((exp) => (
                 <li key={`${exp.period}-${exp.role}`} className="relative">
-                  {/* Timeline node */}
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[30px] top-6 flex h-3 w-3 items-center justify-center rounded-full border sm:-left-[38px] ${
@@ -42,9 +41,12 @@ export function Timeline() {
 
                   <div className="rounded-2xl border border-[#E4E4DE] bg-[#FFFFFF] p-6 transition-colors hover:border-[#111215]/30">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-medium text-[#2563EB]">
-                        {exp.period}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <span className="font-medium text-[#2563EB]">{exp.period}</span>
+                        {exp.location && (
+                          <span className="text-[#787F8E]">· {exp.location}</span>
+                        )}
+                      </div>
                       {exp.isCurrent && (
                         <span className="rounded-full border border-[#2563EB]/25 bg-[#2563EB]/8 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#2563EB] uppercase">
                           {content.timeline.currentBadge}
@@ -83,7 +85,7 @@ export function Timeline() {
             </ol>
           </div>
 
-          {/* Education & Certifications */}
+          {/* Certifications & Education */}
           <div className="lg:col-span-5">
             <h3 className="mb-6 font-mono text-xs font-medium tracking-widest text-[#787F8E] uppercase">
               {content.timeline.educationHeading}
@@ -131,6 +133,39 @@ export function Timeline() {
                     <h4 className="mt-3 font-display text-base font-semibold">
                       {item.program}
                     </h4>
+
+                    {(item.period || item.credentialId) && (
+                      <div
+                        className={`mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] ${
+                          isCert ? 'text-[#9CA3AF]' : 'text-[#787F8E]'
+                        }`}
+                      >
+                        {item.period && <span>{item.period}</span>}
+                        {item.credentialId && <span>{item.credentialId}</span>}
+                      </div>
+                    )}
+
+                    {item.note && (
+                      <p
+                        className={`mt-2.5 text-xs leading-relaxed ${
+                          isCert ? 'text-[#CBD5E1]' : 'text-[#525866]'
+                        }`}
+                      >
+                        {item.note}
+                      </p>
+                    )}
+
+                    {item.credentialUrl && item.verifyLabel && (
+                      <a
+                        href={item.credentialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3.5 inline-flex items-center gap-1 font-mono text-xs font-medium text-[#60A5FA] hover:underline"
+                      >
+                        <span>{item.verifyLabel}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 );
               })}
