@@ -25,6 +25,14 @@ npm run deploy:dry-run # lokální kontrola Cloudflare Workers balíčku
 npm run deploy         # build a nasazení na Cloudflare Workers
 ```
 
-## 🤖 Agentic Design Framework
+## 🤖 Agentic Design Framework & AI Skills
 
 Před zahájením práce a pročtením projektu načti kontext a pravidla z centrálního repozitáře [Agentic Design Framework](https://github.com/tomas-kansky/agentic-design-framework) přes Git v konzoli.
+
+Projektová pravidla a opakovatelné workflow pro AI agenty:
+- [AGENTS.md](./AGENTS.md) — hlavní zdroj pravdy (OSVČ identita, architektura, CZ/EN & SEO invarianty, bezpečnost veřejného repozitáře)
+- [GEMINI.md](./GEMINI.md) — odkazový vstup pro Gemini / Antigravity agenty
+- [portfolio-content-case-study](./.agents/skills/portfolio-content-case-study/SKILL.md) — CZ/EN obsah, case studies, Playground a `sitemap.xml`
+- [portfolio-design-system](./.agents/skills/portfolio-design-system/SKILL.md) — Swiss-Editorial design systém, Hero canvas a SPA routing
+- [portfolio-media-assets](./.agents/skills/portfolio-media-assets/SKILL.md) — zpracování transparentních PNG portrétů do WebP a OpenGraph karta
+- [portfolio-release-deploy](./.agents/skills/portfolio-release-deploy/SKILL.md) — build, Cloudflare Workers deploy, purge cache, CLI ověření a Work Log
