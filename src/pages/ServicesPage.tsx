@@ -38,10 +38,10 @@ export function ServicesPage() {
           <div className="mx-auto w-full max-w-[260px] lg:col-span-4 lg:max-w-none">
             <div className="overflow-hidden rounded-3xl border border-[#E4E4DE] bg-gradient-to-b from-[#FFFFFF] to-[#ECECE6] pt-5">
               <img
-                src="/images/tomas-macbook.webp"
+                src="/images/tomas-suit.webp"
                 alt={s.photoAlt}
-                width={626}
-                height={1108}
+                width={588}
+                height={1075}
                 loading="eager"
                 decoding="async"
                 className="mx-auto block h-64 w-auto object-contain object-bottom sm:h-72"

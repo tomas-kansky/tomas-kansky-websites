@@ -757,14 +757,14 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ctaText:
         'Pošlete krátké zadání přes formulář níže — ozvu se zpravidla do 24 hodin v pracovní dny.',
       ctaButton: 'Přejít na poptávkový formulář',
-      photoAlt: 'Tomáš Kanský s notebookem — přímá B2B spolupráce',
+      photoAlt: 'Tomáš Kanský v tmavě modrém saku — přímá B2B spolupráce',
     },
     contact: {
       eyebrow: '06 — Kontakt & spolupráce',
       headline: 'Máte konkrétní zadání nebo hledáte seniorního Salesforce vývojáře?',
       subtext:
         'Napište mi rovnou přes krátký formulář nebo e-mail. Odpovídám do 24 hodin v pracovní dny.',
-      photoAlt: 'Tomáš Kanský s MacBookem',
+      photoAlt: 'Tomáš Kanský v tmavě modrém saku',
       directContactNote: 'Jednáte přímo se mnou — bez obchodníků a agenturních vrstev.',
       primaryEmailCta: 'Napsat e-mail',
       copyEmailLabel: 'Kopírovat e-mail',
@@ -1574,14 +1574,14 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ctaText:
         'Send a brief summary below — I typically respond within 24 hours on business days.',
       ctaButton: 'Jump to inquiry form',
-      photoAlt: 'Tomáš Kanský with a laptop — direct B2B collaboration',
+      photoAlt: 'Tomáš Kanský in a navy blazer — direct B2B collaboration',
     },
     contact: {
       eyebrow: '06 — Contact & Engagement',
       headline: 'Have a concrete brief or need senior Salesforce capacity?',
       subtext:
         'Reach out via the short inquiry form or email directly. I reply within 24 hours on business days.',
-      photoAlt: 'Tomáš Kanský holding a MacBook',
+      photoAlt: 'Tomáš Kanský in a navy blazer',
       directContactNote: 'You speak directly with me — no account managers or agency layers.',
       primaryEmailCta: 'Send an Email',
       copyEmailLabel: 'Copy Email',

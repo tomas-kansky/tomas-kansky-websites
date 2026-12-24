@@ -233,10 +233,10 @@ export function Contact() {
             <div className="flex items-center gap-4 overflow-hidden rounded-2xl border border-[#E4E4DE] bg-gradient-to-r from-[#FFFFFF] to-[#ECECE6] pr-5">
               <div className="h-28 w-24 shrink-0 overflow-hidden bg-[#ECECE6] pt-2">
                 <img
-                  src="/images/tomas-macbook.webp"
+                  src="/images/tomas-suit.webp"
                   alt={content.contact.photoAlt}
-                  width={626}
-                  height={1108}
+                  width={588}
+                  height={1075}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-top"

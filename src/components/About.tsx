@@ -29,8 +29,8 @@ export function About() {
                 <img
                   src="/images/tomas-laptop.webp"
                   alt={content.about.photoAlt}
-                  width={760}
-                  height={825}
+                  width={780}
+                  height={597}
                   loading="lazy"
                   decoding="async"
                   className="mx-auto block h-auto w-[92%] max-w-[340px] object-contain object-bottom"
