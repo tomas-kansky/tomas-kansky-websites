@@ -24,6 +24,22 @@ export function About() {
                 {content.about.title}
               </h2>
 
+              {/* Editorial studio photo at laptop */}
+              <figure className="mt-7 overflow-hidden rounded-2xl border border-[#E4E4DE] bg-gradient-to-b from-[#FFFFFF] to-[#ECECE6] pt-4">
+                <img
+                  src="/images/tomas-laptop.webp"
+                  alt={content.about.photoAlt}
+                  width={760}
+                  height={825}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto block h-auto w-[92%] max-w-[340px] object-contain object-bottom"
+                />
+                <figcaption className="border-t border-[#E4E4DE] bg-[#FFFFFF] px-4 py-2.5 font-mono text-[11px] text-[#525866]">
+                  {content.about.photoCaption}
+                </figcaption>
+              </figure>
+
               {/* Clean architectural contractor ledger */}
               <div className="mt-8 border-t border-[#E4E4DE] pt-6">
                 <p className="font-mono text-[11px] tracking-widest text-[#787F8E] uppercase">

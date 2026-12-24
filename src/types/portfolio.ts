@@ -162,11 +162,15 @@ export interface PortfolioContent {
     quickLinksLabel: string;
     trustLabel: string;
     trustItems: string[];
+    portraitAlt: string;
+    portraitCaption: string;
   };
   about: {
     eyebrow: string;
     title: string;
     paragraphs: string[];
+    photoAlt: string;
+    photoCaption: string;
     factsTitle: string;
     facts: FactLedgerItem[];
     pillars: AboutPillar[];
@@ -247,11 +251,14 @@ export interface PortfolioContent {
     ctaHeading: string;
     ctaText: string;
     ctaButton: string;
+    photoAlt: string;
   };
   contact: {
     eyebrow: string;
     headline: string;
     subtext: string;
+    photoAlt: string;
+    directContactNote: string;
     primaryEmailCta: string;
     copyEmailLabel: string;
     copiedEmailLabel: string;

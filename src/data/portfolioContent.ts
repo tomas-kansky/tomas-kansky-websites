@@ -50,6 +50,8 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Czechitas',
         'AngryGains',
       ],
+      portraitAlt: 'Tomáš Kanský – Senior Salesforce vývojář a AI architekt',
+      portraitCaption: 'Brno / Praha · Remote EU',
     },
     about: {
       eyebrow: '01 — O mně',
@@ -58,6 +60,8 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Za více než 5 let v ekosystému Salesforce jsem pracoval na mezinárodních CPQ implementacích (CGI pro Sodexo), post-akviziční migraci Salesforce prostředí z ESI Group do Keysight Technologies i na nové generaci bankovní telefonie v České spořitelně. Kód vnímám jako prostředek, jak odstranit ruční chyby a zrychlit práci reálných lidí.',
         'Vedle CRM architektury stavím AI-assisted workflow, MCP integrace a nástroje pro automatizaci účetnictví i vývoje. Jako IT Coach v Czechitas předávám zkušenosti v Javě, C#, SQL, Salesforce a AI nástrojích. Kombinace softwarového vývoje a studia Managementu obchodu mi pomáhá rychle sladit technické rozhodnutí s rozpočtem a prioritami firmy.',
       ],
+      photoAlt: 'Tomáš Kanský u notebooku při návrhu architektury',
+      photoCaption: 'Architektura, kód i byznysový kontext',
       factsTitle: 'Základní profil',
       facts: [
         { label: 'Praxe', value: '5+ let · od 10/2021 (Salesforce)' },
@@ -753,12 +757,15 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ctaText:
         'Pošlete krátké zadání přes formulář níže — ozvu se zpravidla do 24 hodin v pracovní dny.',
       ctaButton: 'Přejít na poptávkový formulář',
+      photoAlt: 'Tomáš Kanský s notebookem — přímá B2B spolupráce',
     },
     contact: {
       eyebrow: '06 — Kontakt & spolupráce',
       headline: 'Máte konkrétní zadání nebo hledáte seniorního Salesforce vývojáře?',
       subtext:
         'Napište mi rovnou přes krátký formulář nebo e-mail. Odpovídám do 24 hodin v pracovní dny.',
+      photoAlt: 'Tomáš Kanský s MacBookem',
+      directContactNote: 'Jednáte přímo se mnou — bez obchodníků a agenturních vrstev.',
       primaryEmailCta: 'Napsat e-mail',
       copyEmailLabel: 'Kopírovat e-mail',
       copiedEmailLabel: 'E-mail zkopírován',
@@ -860,6 +867,8 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Czechitas',
         'AngryGains',
       ],
+      portraitAlt: 'Tomáš Kanský – Senior Salesforce Developer & AI Systems Architect',
+      portraitCaption: 'Brno / Prague · Remote EU',
     },
     about: {
       eyebrow: '01 — About',
@@ -868,6 +877,8 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Over 5+ years in the Salesforce ecosystem, I have delivered global CPQ implementations (CGI for Sodexo), a post-acquisition Salesforce migration from ESI Group into Keysight Technologies, and next-generation banking telephony at Česká spořitelna. Code is a tool to cut manual errors and speed up real operational teams.',
         'Alongside CRM architecture, I build AI-assisted workflows, MCP integrations, and automated tax/reporting pipelines. As an IT Coach at Czechitas, I mentor career-changers across Java, C#, SQL, Salesforce, and AI tooling. Combining software engineering with Business Management studies helps keep architecture aligned with real commercial priorities.',
       ],
+      photoAlt: 'Tomáš Kanský working on architecture at a laptop',
+      photoCaption: 'Architecture, code & business context',
       factsTitle: 'Contractor Snapshot',
       facts: [
         { label: 'Experience', value: '5+ years · since 10/2021 (Salesforce)' },
@@ -1563,12 +1574,15 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       ctaText:
         'Send a brief summary below — I typically respond within 24 hours on business days.',
       ctaButton: 'Jump to inquiry form',
+      photoAlt: 'Tomáš Kanský with a laptop — direct B2B collaboration',
     },
     contact: {
       eyebrow: '06 — Contact & Engagement',
       headline: 'Have a concrete brief or need senior Salesforce capacity?',
       subtext:
         'Reach out via the short inquiry form or email directly. I reply within 24 hours on business days.',
+      photoAlt: 'Tomáš Kanský holding a MacBook',
+      directContactNote: 'You speak directly with me — no account managers or agency layers.',
       primaryEmailCta: 'Send an Email',
       copyEmailLabel: 'Copy Email',
       copiedEmailLabel: 'Email Copied',

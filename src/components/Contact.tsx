@@ -228,8 +228,30 @@ export function Contact() {
             </form>
           </div>
 
-          {/* Right column: Engagement facts, direct channels, billing info */}
+          {/* Right column: Personal presence card, engagement facts, direct channels, billing info */}
           <div className="space-y-4 lg:col-span-5">
+            <div className="flex items-center gap-4 overflow-hidden rounded-2xl border border-[#E4E4DE] bg-gradient-to-r from-[#FFFFFF] to-[#ECECE6] pr-5">
+              <div className="h-28 w-24 shrink-0 overflow-hidden bg-[#ECECE6] pt-2">
+                <img
+                  src="/images/tomas-macbook.webp"
+                  alt={content.contact.photoAlt}
+                  width={626}
+                  height={1108}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="py-3">
+                <p className="font-display text-base font-semibold text-[#111215]">
+                  {content.contact.billingName}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+                  {content.contact.directContactNote}
+                </p>
+              </div>
+            </div>
+
             <div className="rounded-2xl border border-[#111215] bg-[#111215] p-6 text-[#F7F7F5]">
               <p className="font-mono text-[11px] tracking-widest text-[#60A5FA] uppercase">
                 {content.contact.engagementTitle}

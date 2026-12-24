@@ -114,60 +114,93 @@ export function Hero() {
       </div>
 
       {/* Main editorial centerpiece */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pt-22 lg:px-8 lg:pt-26">
-        <div className="max-w-4xl">
-          <div className="mb-7 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4DE] bg-[#FFFFFF]/90 px-3.5 py-1.5 font-mono text-xs font-medium text-[#111215] backdrop-blur-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-              <span>{content.hero.badge}</span>
-            </span>
-            <span className="font-mono text-xs text-[#525866]">
-              {content.hero.eyebrow}
-            </span>
-          </div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-12 pb-10 sm:px-6 sm:pt-18 lg:px-8 lg:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4DE] bg-[#FFFFFF]/90 px-3.5 py-1.5 font-mono text-xs font-medium text-[#111215] backdrop-blur-xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                <span>{content.hero.badge}</span>
+              </span>
+              <span className="font-mono text-xs text-[#525866]">
+                {content.hero.eyebrow}
+              </span>
+            </div>
 
-          <h1 className="font-display text-4xl leading-[1.06] font-bold tracking-tight text-[#111215] sm:text-6xl lg:text-[4.1rem]">
-            {content.hero.headline}
-          </h1>
+            <h1 className="font-display text-4xl leading-[1.06] font-bold tracking-tight text-[#111215] sm:text-5xl lg:text-[3.55rem]">
+              {content.hero.headline}
+            </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-[#525866] sm:text-lg sm:leading-relaxed">
-            {content.hero.subheadline}
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#111215] px-6 py-3.5 text-sm font-medium text-[#F7F7F5] transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F5]"
-            >
-              <span>{content.hero.primaryCta}</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => navigateToSection('projects')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D4CE] bg-[#FFFFFF]/85 px-6 py-3.5 text-sm font-medium text-[#111215] backdrop-blur-xs transition-colors hover:border-[#111215] hover:bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
-            >
-              <span>{content.hero.secondaryCta}</span>
-              <ArrowDownRight className="h-4 w-4 text-[#2563EB]" />
-            </button>
-          </div>
-
-          {/* Typographic Experience Trust Strip */}
-          <div className="mt-10 border-t border-[#E4E4DE]/80 pt-6">
-            <p className="font-mono text-[10px] tracking-widest text-[#787F8E] uppercase">
-              {content.hero.trustLabel}
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#525866] sm:text-lg sm:leading-relaxed">
+              {content.hero.subheadline}
             </p>
-            <ul className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-              {content.hero.trustItems.map((item) => (
-                <li
-                  key={item}
-                  className="font-display text-sm font-semibold tracking-tight text-[#525866]/90 sm:text-[15px]"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#111215] px-6 py-3.5 text-sm font-medium text-[#F7F7F5] transition-colors hover:bg-[#2563EB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F5]"
+              >
+                <span>{content.hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => navigateToSection('projects')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D4D4CE] bg-[#FFFFFF]/85 px-6 py-3.5 text-sm font-medium text-[#111215] backdrop-blur-xs transition-colors hover:border-[#111215] hover:bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+              >
+                <span>{content.hero.secondaryCta}</span>
+                <ArrowDownRight className="h-4 w-4 text-[#2563EB]" />
+              </button>
+            </div>
+
+            {/* Typographic Experience Trust Strip */}
+            <div className="mt-9 border-t border-[#E4E4DE]/80 pt-5">
+              <p className="font-mono text-[10px] tracking-widest text-[#787F8E] uppercase">
+                {content.hero.trustLabel}
+              </p>
+              <ul className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                {content.hero.trustItems.map((item) => (
+                  <li
+                    key={item}
+                    className="font-display text-sm font-semibold tracking-tight text-[#525866]/90 sm:text-[15px]"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Right studio portrait frame */}
+          <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+            <figure className="relative overflow-hidden rounded-3xl border border-[#E4E4DE] bg-gradient-to-b from-[#FFFFFF]/95 via-[#F3F3EE]/95 to-[#E8E8E1]/95 pt-6 shadow-sm backdrop-blur-xs">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-10 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full border border-[#2563EB]/15"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-20 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full border border-[#2563EB]/10"
+              />
+              <img
+                src="/images/tomas-hero.webp"
+                alt={content.hero.portraitAlt}
+                width={797}
+                height={948}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="relative z-10 mx-auto block h-auto w-[88%] max-w-[390px] object-contain object-bottom drop-shadow-[0_14px_24px_rgba(17,18,21,0.12)]"
+              />
+              <figcaption className="relative z-10 flex items-center justify-between gap-2 border-t border-[#E4E4DE] bg-[#FFFFFF]/90 px-4 py-3 font-mono text-[11px] text-[#525866]">
+                <span className="inline-flex items-center gap-2 font-medium text-[#111215]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                  <span>{content.nav.brand}</span>
+                </span>
+                <span>{content.hero.portraitCaption}</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>

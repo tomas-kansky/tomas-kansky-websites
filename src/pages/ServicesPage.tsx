@@ -22,16 +22,32 @@ export function ServicesPage() {
           <span>{s.backHome}</span>
         </a>
 
-        <header className="mt-8 max-w-3xl">
-          <p className="font-mono text-xs tracking-widest text-[#2563EB] uppercase">
-            {s.eyebrow}
-          </p>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#111215] sm:text-5xl sm:leading-[1.08]">
-            {s.title}
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-[#525866] sm:text-lg">
-            {s.subtitle}
-          </p>
+        <header className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs tracking-widest text-[#2563EB] uppercase">
+              {s.eyebrow}
+            </p>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#111215] sm:text-5xl sm:leading-[1.08]">
+              {s.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525866] sm:text-lg">
+              {s.subtitle}
+            </p>
+          </div>
+
+          <div className="mx-auto w-full max-w-[260px] lg:col-span-4 lg:max-w-none">
+            <div className="overflow-hidden rounded-3xl border border-[#E4E4DE] bg-gradient-to-b from-[#FFFFFF] to-[#ECECE6] pt-5">
+              <img
+                src="/images/tomas-macbook.webp"
+                alt={s.photoAlt}
+                width={626}
+                height={1108}
+                loading="eager"
+                decoding="async"
+                className="mx-auto block h-64 w-auto object-contain object-bottom sm:h-72"
+              />
+            </div>
+          </div>
         </header>
 
         {/* Service Packages */}
