@@ -12,6 +12,18 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       description:
         'B2B spolupráce na Salesforce architektuře, Apex/LWC vývoji, Kafka integracích a AI automatizaci. OSVČ (IČO 22202749), Brno / Praha / Remote EU.',
     },
+    profileMeta: {
+      title: 'Profil, CV & reference | Tomáš Kanský – Salesforce & AI (OSVČ)',
+      description:
+        'Kompletní profesní profil Tomáše Kanského: fotky, 5+ let praxe v České spořitelně, Keysight, ESI Group a CGI, certifikace Agentforce, Playground a LinkedIn reference.',
+    },
+    profileBanner: {
+      eyebrow: 'Kompletní profil & CV · OSVČ · IČO 22202749',
+      title: 'Strukturovaný profil, case studies & živé ukázky',
+      subtitle:
+        'Můj vlastní LinkedIn na vlastní doméně — kompletní zkušenosti, ověřené certifikace, reference, interaktivní Playground a detailní architektura projektů.',
+      backToInteractive: 'Zpět na interaktivní úvod',
+    },
     a11y: {
       skipToContent: 'Přejít na hlavní obsah',
       openMenu: 'Otevřít navigaci',
@@ -22,6 +34,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       brand: 'Tomáš Kanský',
       brandMeta: 'OSVČ · IČO 22202749',
       links: [
+        { key: 'profile', label: 'Profil & CV', target: { type: 'route', kind: 'profile' } },
         { key: 'about', label: 'O mně', target: { type: 'section', id: 'about' } },
         { key: 'projects', label: 'Case studies', target: { type: 'section', id: 'projects' } },
         { key: 'playground', label: 'Playground', target: { type: 'section', id: 'playground' } },
@@ -830,6 +843,18 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       description:
         'B2B contracting in Salesforce architecture, Apex/LWC development, Kafka integrations, and AI automation. Based in Czech Republic (CET), Remote EU.',
     },
+    profileMeta: {
+      title: 'Profile, CV & References | Tomáš Kanský – Salesforce & AI',
+      description:
+        'Full professional profile of Tomáš Kanský: photos, 5+ years across Česká spořitelna, Keysight, ESI Group, and CGI, Agentforce certification, Playground demos, and LinkedIn recommendations.',
+    },
+    profileBanner: {
+      eyebrow: 'Full Profile & CV · Independent Contractor · ID 22202749',
+      title: 'Structured Profile, Case Studies & Live Playground',
+      subtitle:
+        'My own LinkedIn on my own domain — full timeline, verified credentials, references, interactive Playground demos, and detailed system architecture.',
+      backToInteractive: 'Back to interactive intro',
+    },
     a11y: {
       skipToContent: 'Skip to main content',
       openMenu: 'Open navigation menu',
@@ -840,6 +865,7 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       brand: 'Tomáš Kanský',
       brandMeta: 'Independent Contractor · ID 22202749',
       links: [
+        { key: 'profile', label: 'Profile & CV', target: { type: 'route', kind: 'profile' } },
         { key: 'about', label: 'About', target: { type: 'section', id: 'about' } },
         { key: 'projects', label: 'Case Studies', target: { type: 'section', id: 'projects' } },
         { key: 'playground', label: 'Playground', target: { type: 'section', id: 'playground' } },

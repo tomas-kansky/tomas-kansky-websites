@@ -12,6 +12,7 @@ import type { BlogPostSlug, DiagramSlug, Language } from '../types/portfolio';
 
 export type RouteState =
   | { kind: 'home'; language: Language }
+  | { kind: 'profile'; language: Language }
   | { kind: 'services'; language: Language }
   | { kind: 'blog'; language: Language }
   | { kind: 'blogPost'; language: Language; slug: BlogPostSlug }
@@ -37,6 +38,14 @@ export function parseRoute(pathname: string, search = ''): RouteState {
 
   if (cleanPath === '/en') {
     return { kind: 'home', language: 'en' };
+  }
+
+  if (cleanPath === '/profil') {
+    return { kind: 'profile', language: 'cs' };
+  }
+
+  if (cleanPath === '/en/profile') {
+    return { kind: 'profile', language: 'en' };
   }
 
   if (cleanPath === '/sluzby') {
@@ -87,6 +96,9 @@ export function parseRoute(pathname: string, search = ''): RouteState {
 }
 
 export function buildPathForRoute(route: RouteState): string {
+  if (route.kind === 'profile') {
+    return route.language === 'en' ? '/en/profile' : '/profil';
+  }
   if (route.kind === 'services') {
     return route.language === 'en' ? '/en/services' : '/sluzby';
   }
@@ -108,6 +120,10 @@ export function buildPathForRoute(route: RouteState): string {
 
 export function getHomePath(lang: Language): string {
   return lang === 'en' ? '/en' : '/';
+}
+
+export function getProfilePath(lang: Language): string {
+  return lang === 'en' ? '/en/profile' : '/profil';
 }
 
 export function getServicesPath(lang: Language): string {
@@ -198,16 +214,23 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const navigateToSection = useCallback(
     (sectionId: string, explicitLang?: Language) => {
       const lang = explicitLang ?? route.language;
-      const homePath = getHomePath(lang);
-      if (route.kind === 'home' && route.language === lang) {
-        window.history.replaceState(null, '', `${homePath}#${sectionId}`);
+      const profileSections = new Set(['about', 'projects', 'playground', 'tech-stack', 'experience']);
+      const targetBasePath =
+        profileSections.has(sectionId) && route.kind !== 'home'
+          ? getProfilePath(lang)
+          : getHomePath(lang);
+      const targetKind =
+        profileSections.has(sectionId) && route.kind !== 'home' ? 'profile' : 'home';
+
+      if (route.kind === targetKind && route.language === lang) {
+        window.history.replaceState(null, '', `${targetBasePath}#${sectionId}`);
         const el = document.getElementById(sectionId);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
         return;
       }
-      navigate(`${homePath}#${sectionId}`);
+      navigate(`${targetBasePath}#${sectionId}`);
     },
     [route, navigate]
   );

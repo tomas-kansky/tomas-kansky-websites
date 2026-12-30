@@ -1,22 +1,31 @@
-import { About } from './components/About';
 import { Contact } from './components/Contact';
-import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { Playground } from './components/Playground';
-import { Projects } from './components/Projects';
-import { ProofSection } from './components/ProofSection';
-import { TechStack } from './components/TechStack';
-import { Timeline } from './components/Timeline';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { RouterProvider, useRouter } from './context/RouterContext';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
+import { CinematicHomePage } from './pages/CinematicHomePage';
+import { ProfilePage } from './pages/ProfilePage';
 import { ServicesPage } from './pages/ServicesPage';
 
 function PortfolioShell() {
   const { content } = useLanguage();
   const { route } = useRouter();
+
+  if (route.kind === 'home') {
+    return (
+      <>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#F8FAFC] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#05060A]"
+        >
+          {content.a11y.skipToContent}
+        </a>
+        <CinematicHomePage />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F7F5] text-[#111215]">
@@ -30,24 +39,16 @@ function PortfolioShell() {
       <Navbar />
 
       <main id="main-content">
-        {route.kind === 'project' ? (
+        {route.kind === 'profile' ? (
+          <ProfilePage />
+        ) : route.kind === 'project' ? (
           <CaseStudyPage slug={route.slug} />
         ) : route.kind === 'services' ? (
           <ServicesPage />
         ) : route.kind === 'blog' ? (
           <BlogPage />
-        ) : route.kind === 'blogPost' ? (
-          <BlogPostPage slug={route.slug} />
         ) : (
-          <>
-            <Hero />
-            <About />
-            <Projects />
-            <Playground />
-            <ProofSection />
-            <TechStack />
-            <Timeline />
-          </>
+          <BlogPostPage slug={route.slug} />
         )}
       </main>
 

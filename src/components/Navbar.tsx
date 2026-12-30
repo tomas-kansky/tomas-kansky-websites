@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getBlogPath, getHomePath, getServicesPath, useRouter } from '../context/RouterContext';
+import {
+  getBlogPath,
+  getHomePath,
+  getProfilePath,
+  getServicesPath,
+  useRouter,
+} from '../context/RouterContext';
 import type { Language, NavLinkItem } from '../types/portfolio';
 
 const SECTION_IDS = ['about', 'projects', 'playground', 'experience', 'contact'] as const;
@@ -13,7 +19,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
-    if (route.kind !== 'home') {
+    if (route.kind !== 'profile') {
       setActiveSection('');
       return;
     }
@@ -46,15 +52,19 @@ export function Navbar() {
 
   const getHref = (item: NavLinkItem): string => {
     if (item.target.type === 'route') {
+      if (item.target.kind === 'profile') return getProfilePath(language);
       return item.target.kind === 'blog'
         ? getBlogPath(language)
         : getServicesPath(language);
     }
-    return `${getHomePath(language)}#${item.target.id}`;
+    return `${getProfilePath(language)}#${item.target.id}`;
   };
 
   const isNavActive = (item: NavLinkItem): boolean => {
     if (item.target.type === 'route') {
+      if (item.target.kind === 'profile') {
+        return route.kind === 'profile';
+      }
       if (item.target.kind === 'blog') {
         return route.kind === 'blog' || route.kind === 'blogPost';
       }
@@ -63,15 +73,19 @@ export function Navbar() {
     if (route.kind === 'project' && item.target.id === 'projects') {
       return true;
     }
-    return route.kind === 'home' && activeSection === item.target.id;
+    return route.kind === 'profile' && activeSection === item.target.id;
   };
 
   const handleNavClick = (item: NavLinkItem, closeMobile = false) => {
     if (closeMobile) setMobileMenuOpen(false);
     if (item.target.type === 'route') {
-      navigate(
-        item.target.kind === 'blog' ? getBlogPath(language) : getServicesPath(language)
-      );
+      const dest =
+        item.target.kind === 'profile'
+          ? getProfilePath(language)
+          : item.target.kind === 'blog'
+            ? getBlogPath(language)
+            : getServicesPath(language);
+      navigate(dest);
     } else {
       navigateToSection(item.target.id, language);
     }

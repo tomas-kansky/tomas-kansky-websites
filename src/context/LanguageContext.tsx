@@ -35,7 +35,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     let pageDescription = content.meta.description;
     let ogType = 'website';
 
-    if (route.kind === 'services') {
+    if (route.kind === 'profile') {
+      pageTitle = content.profileMeta.title;
+      pageDescription = content.profileMeta.description;
+    } else if (route.kind === 'services') {
       pageTitle = content.servicesMeta.title;
       pageDescription = content.servicesMeta.description;
     } else if (route.kind === 'blog') {
@@ -63,8 +66,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const enUrl = `${SITE_ORIGIN}${enPath}`;
 
     document.documentElement.lang = language;
+    document.documentElement.classList.toggle('theme-cinematic', route.kind === 'home');
     document.title = pageTitle;
 
+    const themeColor =
+      route.kind === 'home' ? '#05060A' : route.kind === 'project' ? '#0E1014' : '#F7F7F5';
+    upsertMeta('meta[name="theme-color"]', 'content', themeColor);
     upsertMeta('meta[name="description"]', 'content', pageDescription);
     upsertMeta('link[rel="canonical"]', 'href', canonicalUrl);
     upsertMeta('link[rel="alternate"][hreflang="cs"]', 'href', csUrl);

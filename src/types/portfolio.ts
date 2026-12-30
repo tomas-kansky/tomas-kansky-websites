@@ -14,7 +14,7 @@ export type DiagramSlug =
 
 export type NavTarget =
   | { type: 'section'; id: 'about' | 'projects' | 'playground' | 'tech-stack' | 'experience' }
-  | { type: 'route'; kind: 'services' | 'blog' };
+  | { type: 'route'; kind: 'services' | 'blog' | 'profile' };
 
 export interface NavLinkItem {
   key: string;
@@ -191,6 +191,16 @@ export interface PortfolioContent {
   servicesMeta: {
     title: string;
     description: string;
+  };
+  profileMeta: {
+    title: string;
+    description: string;
+  };
+  profileBanner: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    backToInteractive: string;
   };
   a11y: {
     skipToContent: string;
