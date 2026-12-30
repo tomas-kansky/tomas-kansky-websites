@@ -7,11 +7,14 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { DiagramSlug, Language } from '../types/portfolio';
+import { BLOG_CONTENT } from '../data/blogContent';
+import type { BlogPostSlug, DiagramSlug, Language } from '../types/portfolio';
 
 export type RouteState =
   | { kind: 'home'; language: Language }
   | { kind: 'services'; language: Language }
+  | { kind: 'blog'; language: Language }
+  | { kind: 'blogPost'; language: Language; slug: BlogPostSlug }
   | { kind: 'project'; language: Language; slug: DiagramSlug };
 
 const VALID_SLUGS: ReadonlySet<string> = new Set<DiagramSlug>([
@@ -22,6 +25,10 @@ const VALID_SLUGS: ReadonlySet<string> = new Set<DiagramSlug>([
   'desktop-ai-apps',
   'zdrave-packy',
 ]);
+
+const VALID_BLOG_SLUGS: ReadonlySet<string> = new Set<BlogPostSlug>(
+  BLOG_CONTENT.cs.posts.map((post) => post.slug)
+);
 
 export function parseRoute(pathname: string, search = ''): RouteState {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
@@ -38,6 +45,24 @@ export function parseRoute(pathname: string, search = ''): RouteState {
 
   if (cleanPath === '/en/services') {
     return { kind: 'services', language: 'en' };
+  }
+
+  if (cleanPath === '/blog') {
+    return { kind: 'blog', language: 'cs' };
+  }
+
+  if (cleanPath === '/en/blog') {
+    return { kind: 'blog', language: 'en' };
+  }
+
+  const csBlogMatch = cleanPath.match(/^\/blog\/([^/]+)$/);
+  if (csBlogMatch && VALID_BLOG_SLUGS.has(csBlogMatch[1])) {
+    return { kind: 'blogPost', language: 'cs', slug: csBlogMatch[1] as BlogPostSlug };
+  }
+
+  const enBlogMatch = cleanPath.match(/^\/en\/blog\/([^/]+)$/);
+  if (enBlogMatch && VALID_BLOG_SLUGS.has(enBlogMatch[1])) {
+    return { kind: 'blogPost', language: 'en', slug: enBlogMatch[1] as BlogPostSlug };
   }
 
   const csProjectMatch = cleanPath.match(/^\/projekty\/([^/]+)$/);
@@ -65,6 +90,14 @@ export function buildPathForRoute(route: RouteState): string {
   if (route.kind === 'services') {
     return route.language === 'en' ? '/en/services' : '/sluzby';
   }
+  if (route.kind === 'blog') {
+    return route.language === 'en' ? '/en/blog' : '/blog';
+  }
+  if (route.kind === 'blogPost') {
+    return route.language === 'en'
+      ? `/en/blog/${route.slug}`
+      : `/blog/${route.slug}`;
+  }
   if (route.kind === 'project') {
     return route.language === 'en'
       ? `/en/projects/${route.slug}`
@@ -79,6 +112,14 @@ export function getHomePath(lang: Language): string {
 
 export function getServicesPath(lang: Language): string {
   return lang === 'en' ? '/en/services' : '/sluzby';
+}
+
+export function getBlogPath(lang: Language): string {
+  return lang === 'en' ? '/en/blog' : '/blog';
+}
+
+export function getBlogPostPath(slug: BlogPostSlug, lang: Language): string {
+  return lang === 'en' ? `/en/blog/${slug}` : `/blog/${slug}`;
 }
 
 export function getProjectPath(slug: DiagramSlug, lang: Language): string {

@@ -14,7 +14,7 @@ export type DiagramSlug =
 
 export type NavTarget =
   | { type: 'section'; id: 'about' | 'projects' | 'playground' | 'tech-stack' | 'experience' }
-  | { type: 'route'; kind: 'services' };
+  | { type: 'route'; kind: 'services' | 'blog' };
 
 export interface NavLinkItem {
   key: string;
@@ -128,6 +128,59 @@ export interface ServicePackage {
   description: string;
   deliverables: string[];
   typicalScope: string;
+}
+
+export type BlogPostSlug =
+  | 'proc-subdomeny-misto-podstranek-pro-playground'
+  | 'agentic-design-framework-pravidla-pro-ai-agenty';
+
+export type BlogCategoryKey = 'all' | 'architecture' | 'ai' | 'salesforce';
+
+export type BlogContentBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'heading'; text: string }
+  | { type: 'list'; items: string[] }
+  | { type: 'code'; label?: string; code: string }
+  | { type: 'callout'; title: string; text: string };
+
+export interface BlogPost {
+  slug: BlogPostSlug;
+  category: Exclude<BlogCategoryKey, 'all'>;
+  categoryLabel: string;
+  publishedAt: string;
+  publishedLabel: string;
+  readingTime: string;
+  title: string;
+  excerpt: string;
+  seoTitle: string;
+  seoDescription: string;
+  tags: string[];
+  blocks: BlogContentBlock[];
+}
+
+export interface BlogContent {
+  meta: {
+    title: string;
+    description: string;
+  };
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  backHome: string;
+  backToBlog: string;
+  readMoreLabel: string;
+  copyLinkLabel: string;
+  linkCopiedLabel: string;
+  prevPostLabel: string;
+  nextPostLabel: string;
+  emptyState: string;
+  authorRole: string;
+  authorBio: string;
+  ctaHeading: string;
+  ctaText: string;
+  ctaButton: string;
+  allFilterLabel: string;
+  posts: BlogPost[];
 }
 
 export interface PortfolioContent {

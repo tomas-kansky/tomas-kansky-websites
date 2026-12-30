@@ -9,9 +9,10 @@ Dvojjazyčné (CZ / EN) osobní portfolio a B2B prezentace pro **Tomáše Kansk�
 - **Sdíletelné & indexovatelné routy (CZ / EN):**
   - `/` a `/en` — úvodní stránka, profil, důkazy/reference, Playground, tech stack, praxe a poptávkový formulář
   - `/sluzby` a `/en/services` — B2B služby, rozsah dodávek a průběh spolupráce
+  - `/blog` a `/en/blog` (plus `/blog/:slug` a `/en/blog/:slug`) — technické články a poznámky z vývoje
   - `/projekty/:slug` a `/en/projects/:slug` — 6 samostatných case studies s SVG diagramy architektury, omezeními, rozhodnutími a výsledky
 - **Playground / živé ukázky:** Samostatná sekce s napojením na `wordle.tomas-kansky.cz` a `rally.tomas-kansky.cz` (včetně lazy inline náhledů).
-- **SEO & Strukturovaná data:** `robots.txt`, `sitemap.xml` (16 CZ/EN URL s `hreflang`), OpenGraph obrázek (`public/og-image.png`, `1200×630`), Twitter Card, `301` přesměrování `www` → apex a Schema.org `Person` JSON-LD (`IČO: 22202749`).
+- **SEO & Strukturovaná data:** `robots.txt`, `sitemap.xml` (22 CZ/EN URL s `hreflang`), OpenGraph obrázek (`public/og-image.png`, `1200×630`), Twitter Card, `301` přesměrování `www` → apex a Schema.org `Person` JSON-LD (`IČO: 22202749`).
 
 ## 🚀 Lokální vývoj & Nasazení
 - **Produkční doména:** https://tomas-kansky.cz (`www.tomas-kansky.cz` → 301 přesměrování na kanonický apex)

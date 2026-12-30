@@ -9,6 +9,8 @@ import { TechStack } from './components/TechStack';
 import { Timeline } from './components/Timeline';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { RouterProvider, useRouter } from './context/RouterContext';
+import { BlogPage } from './pages/BlogPage';
+import { BlogPostPage } from './pages/BlogPostPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { ServicesPage } from './pages/ServicesPage';
 
@@ -32,6 +34,10 @@ function PortfolioShell() {
           <CaseStudyPage slug={route.slug} />
         ) : route.kind === 'services' ? (
           <ServicesPage />
+        ) : route.kind === 'blog' ? (
+          <BlogPage />
+        ) : route.kind === 'blogPost' ? (
+          <BlogPostPage slug={route.slug} />
         ) : (
           <>
             <Hero />

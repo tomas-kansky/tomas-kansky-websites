@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
+import { BLOG_CONTENT } from '../data/blogContent';
 import { PORTFOLIO_CONTENT } from '../data/portfolioContent';
 import type { Language, PortfolioContent } from '../types/portfolio';
 import { buildPathForRoute, useRouter } from './RouterContext';
@@ -32,10 +33,23 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
     let pageTitle = content.meta.title;
     let pageDescription = content.meta.description;
+    let ogType = 'website';
 
     if (route.kind === 'services') {
       pageTitle = content.servicesMeta.title;
       pageDescription = content.servicesMeta.description;
+    } else if (route.kind === 'blog') {
+      const blog = BLOG_CONTENT[language];
+      pageTitle = blog.meta.title;
+      pageDescription = blog.meta.description;
+    } else if (route.kind === 'blogPost') {
+      const blog = BLOG_CONTENT[language];
+      const matchedPost = blog.posts.find((post) => post.slug === route.slug);
+      if (matchedPost) {
+        pageTitle = matchedPost.seoTitle;
+        pageDescription = matchedPost.seoDescription;
+        ogType = 'article';
+      }
     } else if (route.kind === 'project') {
       const matched = content.projects.items.find((item) => item.slug === route.slug);
       if (matched) {
@@ -56,6 +70,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     upsertMeta('link[rel="alternate"][hreflang="cs"]', 'href', csUrl);
     upsertMeta('link[rel="alternate"][hreflang="en"]', 'href', enUrl);
     upsertMeta('link[rel="alternate"][hreflang="x-default"]', 'href', csUrl);
+    upsertMeta('meta[property="og:type"]', 'content', ogType);
     upsertMeta('meta[property="og:title"]', 'content', pageTitle);
     upsertMeta('meta[property="og:description"]', 'content', pageDescription);
     upsertMeta('meta[property="og:url"]', 'content', canonicalUrl);

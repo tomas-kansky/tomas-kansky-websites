@@ -147,4 +147,58 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://tomas-kansky.cz/blog</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tomas-kansky.cz/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomas-kansky.cz/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomas-kansky.cz/blog" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tomas-kansky.cz/en/blog</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tomas-kansky.cz/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomas-kansky.cz/en/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomas-kansky.cz/blog" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tomas-kansky.cz/blog/proc-subdomeny-misto-podstranek-pro-playground</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tomas-kansky.cz/blog/proc-subdomeny-misto-podstranek-pro-playground" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomas-kansky.cz/en/blog/proc-subdomeny-misto-podstranek-pro-playground" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomas-kansky.cz/blog/proc-subdomeny-misto-podstranek-pro-playground" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tomas-kansky.cz/en/blog/proc-subdomeny-misto-podstranek-pro-playground</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tomas-kansky.cz/blog/proc-subdomeny-misto-podstranek-pro-playground" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomas-kansky.cz/en/blog/proc-subdomeny-misto-podstranek-pro-playground" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomas-kansky.cz/blog/proc-subdomeny-misto-podstranek-pro-playground" />
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tomas-kansky.cz/blog/agentic-design-framework-pravidla-pro-ai-agenty</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tomas-kansky.cz/blog/agentic-design-framework-pravidla-pro-ai-agenty" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomas-kansky.cz/en/blog/agentic-design-framework-pravidla-pro-ai-agenty" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomas-kansky.cz/blog/agentic-design-framework-pravidla-pro-ai-agenty" />
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tomas-kansky.cz/en/blog/agentic-design-framework-pravidla-pro-ai-agenty</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tomas-kansky.cz/blog/agentic-design-framework-pravidla-pro-ai-agenty" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://tomas-kansky.cz/en/blog/agentic-design-framework-pravidla-pro-ai-agenty" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tomas-kansky.cz/blog/agentic-design-framework-pravidla-pro-ai-agenty" />
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

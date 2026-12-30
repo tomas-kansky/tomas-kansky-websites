@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getHomePath, getServicesPath, useRouter } from '../context/RouterContext';
+import { getBlogPath, getHomePath, getServicesPath, useRouter } from '../context/RouterContext';
 import type { Language, NavLinkItem } from '../types/portfolio';
 
 const SECTION_IDS = ['about', 'projects', 'playground', 'experience', 'contact'] as const;
@@ -46,13 +46,18 @@ export function Navbar() {
 
   const getHref = (item: NavLinkItem): string => {
     if (item.target.type === 'route') {
-      return getServicesPath(language);
+      return item.target.kind === 'blog'
+        ? getBlogPath(language)
+        : getServicesPath(language);
     }
     return `${getHomePath(language)}#${item.target.id}`;
   };
 
   const isNavActive = (item: NavLinkItem): boolean => {
     if (item.target.type === 'route') {
+      if (item.target.kind === 'blog') {
+        return route.kind === 'blog' || route.kind === 'blogPost';
+      }
       return route.kind === 'services';
     }
     if (route.kind === 'project' && item.target.id === 'projects') {
@@ -64,7 +69,9 @@ export function Navbar() {
   const handleNavClick = (item: NavLinkItem, closeMobile = false) => {
     if (closeMobile) setMobileMenuOpen(false);
     if (item.target.type === 'route') {
-      navigate(getServicesPath(language));
+      navigate(
+        item.target.kind === 'blog' ? getBlogPath(language) : getServicesPath(language)
+      );
     } else {
       navigateToSection(item.target.id, language);
     }

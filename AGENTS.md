@@ -21,13 +21,15 @@ Před zahájením práce a pročtením celého projektu načti kontext, globáln
 - **Klíčové soubory:**
   - `src/types/portfolio.ts` — zdroj pravdy pro TypeScript typy (`DiagramSlug`, `NavTarget`, `ProjectItem`, `PlaygroundItem`, `PortfolioContent`).
   - `src/data/portfolioContent.ts` — kompletní dvojjazyčný obsah (`PORTFOLIO_CONTENT.cs` a `PORTFOLIO_CONTENT.en`).
+  - `src/data/blogContent.ts` — dvojjazyčné články blogu (`BLOG_CONTENT.cs` a `BLOG_CONTENT.en`).
   - `src/context/RouterContext.tsx` — URL-synced klientský router (`VALID_SLUGS`, `parseRoute`, `buildPathForRoute`, `switchLanguage`, normalizace legacy `/?lang=en`).
   - `src/context/LanguageContext.tsx` — synchronizuje `<html lang>`, `title`, `meta[name="description"]`, `canonical`, `hreflang`, `og:*` a `twitter:*` tagy podle aktivní routy.
   - `src/index.css` — design tokeny *Swiss-Editorial Light & Obsidian* a typografie (`Space Grotesk`, `Inter`, `JetBrains Mono`).
   - `src/components/` — modulární sekce: `Navbar`, `Hero`, `InteractiveFieldCanvas`, `About`, `Projects`, `ProjectDiagram`, `Playground`, `TechStack`, `ProofSection`, `Timeline`, `Contact`, `SectionHeader`, `BrandIcons`.
   - `src/pages/CaseStudyPage.tsx` — sdíletelná stránka detailu projektu s SVG diagramem, omezeními, rozhodnutími a výsledky.
   - `src/pages/ServicesPage.tsx` — stránka B2B služeb, rozsahu dodávek a průběhu spolupráce.
-  - `public/` — `sitemap.xml` (16 CZ/EN URL s `hreflang`), `robots.txt`, `favicon.svg`, `og-image.png` (`1200×630`), `images/tomas-*.webp`.
+  - `src/pages/BlogPage.tsx` a `src/pages/BlogPostPage.tsx` — přehled článků blogu a detail článku (`/blog`, `/en/blog`, `/blog/:slug`, `/en/blog/:slug`).
+  - `public/` — `sitemap.xml` (22 CZ/EN URL s `hreflang`), `robots.txt`, `favicon.svg`, `og-image.png` (`1200×630`), `images/tomas-*.webp`.
   - `index.html` — statické meta tagy, Google Fonts a Schema.org `Person` JSON-LD.
   - `wrangler.jsonc` — konfigurace Cloudflare Workers Static Assets (`workers_dev: false`, `not_found_handling: "single-page-application"`, custom domains).
 
@@ -38,7 +40,7 @@ Před zahájením práce a pročtením celého projektu načti kontext, globáln
 1. **100% CZ/EN parita a URL-synced routing**
    - Každá změna textu, položky, projektu nebo štítku musí být provedena v **obou** větvích `PORTFOLIO_CONTENT.cs` a `PORTFOLIO_CONTENT.en`.
    - Zachovávej indexovou paritu u polí svázaných indexem (např. `contact.formTopics` — stav formuláře ukládá `selectedTopicIdx`, aby přepnutí jazyka nerozbilo výběr).
-   - Veškeré routy jsou bez query parametrů: `/`, `/en`, `/sluzby`, `/en/services`, `/projekty/:slug`, `/en/projects/:slug`. Přepínání jazyka vždy mění URL přes `useRouter().switchLanguage`.
+   - Veškeré routy jsou bez query parametrů: `/`, `/en`, `/sluzby`, `/en/services`, `/blog`, `/en/blog`, `/blog/:slug`, `/en/blog/:slug`, `/projekty/:slug`, `/en/projects/:slug`. Přepínání jazyka vždy mění URL přes `useRouter().switchLanguage`.
 2. **Vizuální styl (Swiss-Editorial Light & Obsidian)**
    - Světlý základ (`#F7F7F5`, `#FFFFFF`, rámečky `#E4E4DE`), tmavá galerie projektů (`#0E1014`), kobaltový akcent (`#2563EB`).
    - Vyhýbej se generickému „AI dark neon“ vzhledu, přehnaným gradientům a nicneříkajícím procentuálním barům dovedností.
